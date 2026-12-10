@@ -1,0 +1,71 @@
+# 2.2: the menu's settings, on the Navigon and from the PC (navilink_menu.txt keeps them)
+#connected 1
+#tick 100
+P 15
+#tick 100
+#expect L 1 2 10 3 4 5 6 7 8 9 11 0
+#view 1
+#menu
+#shot chk/menu_bar.ppm
+# Settings, in the bar (2.3: after the page buttons: ten screens)
+#down 230 244
+#up 230 244
+#screen 21
+#shot chk/setup.ppm
+# Music: chosen, one place on, hidden
+#down 65 97
+#up 65 97
+#shot chk/setup_sel.ppm
+#tx
+#down 183 239
+#up 183 239
+#tick 100
+#expect L 2 1 10 3 4 5 6 7 8 9 11 0
+#down 290 239
+#up 290 239
+#tick 100
+#expect L 2 1 10 3 4 5 6 7 8 9 11 2
+#shot chk/setup_hidden.ppm
+# Done: the menu without Music, Discord first
+#down 423 36
+#up 423 36
+#screen 0
+#shot chk/menu_set.ppm
+#down 62 58
+#up 62 58
+#viewis 2
+# kept over a restart
+#restart
+#menu
+#down 62 58
+#up 62 58
+#viewis 2
+# set on the PC: taken, and told back
+#tx
+# (2.4: from a 2.3 PC, ten screens: OBS goes at the end)
+L 10 9 8 7 6 5 4 3 2 1 0
+#tick 100
+#expect L 10 9 8 7 6 5 4 3 2 1 11 0
+L 11 10 9 8 7 6 5 4 3 2 1 0
+#tick 100
+#expect L 11 10 9 8 7 6 5 4 3 2 1 0
+#menu
+# (it opens on the page of Discord, now the second; back to the first)
+#menupage 1
+#down 32 244
+#up 32 244
+#down 62 58
+#up 62 58
+#viewis 11
+# Reset: as at first
+#menu
+#down 230 244
+#up 230 244
+#tx
+#down 403 239
+#up 403 239
+#tick 100
+#expect L 1 2 10 3 4 5 6 7 8 9 11 0
+#down 423 36
+#up 423 36
+#screen 0

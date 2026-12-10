@@ -1,0 +1,47 @@
+#tick 400
+#shot shots/buttons_page2.ppm
+#view 7
+#shot shots/power.ppm
+#down 130 110
+#up 130 110
+#expect C pw lock
+#tx
+#tick 3000
+#down 350 110
+#up 350 110
+#shot shots/power_armed.ppm
+#tx
+#down 350 110
+#up 350 110
+#expect C pw sleep
+#down 130 205
+#up 130 205
+#tick 3500
+#tx
+#down 350 205
+#up 350 205
+#tick 100
+#down 350 205
+#up 350 205
+#expect C pw shutdown
+#view 3
+#shot shots/mixer_out.ppm
+#down 200 40
+#up 200 40
+#expect C ao next
+#menu
+#shot shots/menu8.ppm
+#down 410 166
+#up 410 166
+#viewis 7
+# 2.0: the PC hub; 2.3: on page 2 (ten screens); Close is the bar below the tiles
+#menu
+#down 144 244
+#up 144 244
+#down 62 58
+#up 62 58
+#viewis 8
+#menu
+#down 380 244
+#up 380 244
+#state

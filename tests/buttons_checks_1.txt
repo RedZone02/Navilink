@@ -1,0 +1,13 @@
+#tx
+X 1 0 2 4 60 0 80 0 45 1 100 0
+#tick 100
+#view 6
+#shot shots/buttons.ppm
+#down 80 110
+#shot shots/buttons_pressed.ppm
+#up 80 110
+#expect C bt 0 0
+#tx
+#down 390 40
+#up 390 40
+#expect C bp 1

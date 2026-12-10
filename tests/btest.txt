@@ -1,0 +1,10 @@
+Calculator    | calculator | blue   | run calc.exe
+Files         | folder     | orange | run explorer.exe
+Task Manager  | apps       | grey   | keys ctrl+shift+esc
+Screenshot    | camera     | purple | keys win+shift+s
+Play / Pause  | play       | green  | keys play
+Next track    | next       | green  | keys next
+Speakers / Headphones | headphones | teal | audio next
+Desktop       | desktop    |        | keys win+d
+YouTube       | globe      | red    | open https://www.youtube.com
+Mute mic      | micoff     | pink   | keys ctrl+shift+m

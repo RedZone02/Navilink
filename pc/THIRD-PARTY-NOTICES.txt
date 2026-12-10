@@ -1,0 +1,137 @@
+NaviLink - credits and third-party notices
+==========================================
+
+NaviLink is made by RedZone02 (https://github.com/RedZone02).
+Copyright (c) 2026 RedZone02. NaviLink is open source under the MIT
+licence; see LICENSE.txt.
+
+
+Software NaviLink uses
+----------------------
+
+NaviLink is a Python program. NaviLink-Setup.exe does not contain the
+software below: it installs Python from python.org and the packages from
+pypi.org, each with its own licence file. Those files are on this PC in
+env\Lib\site-packages\<package>-<version>.dist-info\ in NaviLink's folder.
+
+  Python                  PSF License Agreement
+                          https://www.python.org/  (licence: https://docs.python.org/3/license.html)
+  pyserial                BSD 3-Clause License
+                          https://github.com/pyserial/pyserial
+  pystray                 GNU Lesser General Public License v3 (LGPL-3.0)
+                          https://github.com/moses-palmer/pystray
+                          NaviLink uses pystray unchanged, as a separate package;
+                          it can be replaced by any compatible version.
+  Pillow                  MIT-CMU License (HPND)
+                          https://python-pillow.org/
+  pycaw                   MIT License
+                          https://github.com/AndreMiras/pycaw
+  comtypes                MIT License
+                          https://github.com/enthought/comtypes
+  psutil                  BSD 3-Clause License
+                          https://github.com/giampaolo/psutil
+
+PresentMon (the FPS counter of game mode, in tools\ when chosen in the
+installer) is Intel's, under the MIT License; NaviLink-Setup.exe contains it
+unchanged (PresentMon-2.6.0-x64.exe, https://github.com/GameTechDev/PresentMon).
+Its licence, also in tools\PresentMon-LICENSE.txt:
+
+    Copyright (C) 2017-2024 Intel Corporation
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom
+    the Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included
+    in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+    OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+    ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+    OR OTHER DEALINGS IN THE SOFTWARE.
+
+The installer, NaviLink-Setup.exe, is made with NSIS (Nullsoft Scriptable
+Install System), https://nsis.sourceforge.io/, under the zlib/libpng
+licence.
+
+
+Thanks to (works with them; not part of NaviLink)
+-------------------------------------------------
+
+  WebNowPlaying           by keifufu and Trevor Hamilton, MIT License
+                          https://github.com/keifufu/WebNowPlaying
+                          The browser extension that tells NaviLink what is
+                          playing in the browser. NaviLink speaks its
+                          adapter protocol; it contains none of its code.
+  LibreHardwareMonitor    Mozilla Public License 2.0
+                          https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+                          Its web server gives NaviLink the temperatures and
+                          fans, and sets the fans for the fan boost.
+  obs-websocket           GNU GPL v2 (part of OBS Studio)
+                          https://github.com/obsproject/obs-websocket
+                          OBS's remote control, for the OBS screen. NaviLink
+                          talks to it over the network; it contains none of
+                          its code.
+  Python/WinRT            MIT License
+                          https://github.com/pywinrt/pywinrt
+                          (the winrt-... packages: music from Windows' media
+                          controls)
+
+
+Tarkov map pictures (in navilink\maps, part of NaviLink 2.5)
+----------------------------------------------------------
+
+The Tarkov map pictures are made from tarkov-dev-svg-maps by Shebuka and
+other contributors, https://github.com/the-hideout/tarkov-dev-svg-maps,
+licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changed for NaviLink: each floor drawn as its own picture of at most 32
+colours, 2048 pixels on the longer side. These pictures are shared under
+the same licence (the full text: navilink\maps\LICENSE-maps-CC-BY-NC-SA-
+4.0.md). They are not under NaviLink's MIT licence. The project forbids
+their use in software meant for cheating; NaviLink shows only your own
+position, from the names of the screenshots you take.
+navilink\maps\tarkov_maps.json (where each map lies in the game and the
+heights of its floors) is from tarkov.dev (https://github.com/the-hideout/
+tarkov-dev, MIT License, Copyright (c) 2019 Oskar Risberg).
+
+
+Data and services
+-----------------
+
+  Weather          Weather data by Open-Meteo.com (https://open-meteo.com/),
+                   licensed under Creative Commons Attribution 4.0
+                   International (CC BY 4.0):
+                   https://creativecommons.org/licenses/by/4.0/
+                   NaviLink shows the data as it comes (rounded for the
+                   Navigon's screen); it uses the free API, which is for
+                   non-commercial use.
+  Town             When no town is set, it is looked up from this PC's
+                   internet address with ip-api.com (free endpoint,
+                   non-commercial use only): https://ip-api.com/
+  Discord          The voice panel talks to the Discord app on this PC
+                   through Discord's own interface for applications, with
+                   an application you register yourself; messages and
+                   pictures of people come from Discord the same way.
+  Lyrics           From LRCLIB (https://lrclib.net/), a free, open lyrics
+                   database: the title and artist of the song are sent
+                   to it. Settings > Music & lyrics switches it off.
+  Tarkov           Quests, their places and the extracts from tarkov.dev
+                   (https://tarkov.dev/, json.tarkov.dev), twice a day;
+                   nothing is sent but the request.
+                   Settings > Tarkov map switches it off.
+
+
+Trademarks
+----------
+
+Discord, Windows, OBS, Navigon and Escape from Tarkov are trademarks of their
+owners. NaviLink is an independent project and is not made, endorsed or
+supported by them.

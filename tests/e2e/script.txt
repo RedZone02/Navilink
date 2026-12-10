@@ -1,0 +1,95 @@
+#waitfor tm=
+#waitfor T 20
+#wait 4000
+#state
+#shot e2e/music.ppm
+#view 2
+#wait 3000
+#state
+#shot e2e/discord.ppm
+#view 3
+#wait 2500
+#state
+#shot e2e/mixer.ppm
+#clear
+#down 200 112
+#move 250 112
+#wait 300
+#move 300 112
+#wait 300
+#up 300 112
+#wait 1500
+#expect C mx
+#state
+#shot e2e/mixer2.ppm
+#down 437 106
+#up 437 106
+#wait 1200
+#state
+#down 394 40
+#up 394 40
+#wait 1500
+#state
+#shot e2e/mixer3.ppm
+#view 2
+#wait 300
+#down 90 228
+#up 90 228
+#wait 1200
+#expect C dc mute
+#state
+#shot e2e/discord2.ppm
+#view 5
+#wait 1500
+#shot e2e/clock.ppm
+#menu
+#wait 200
+#shot e2e/menu.ppm
+#view 6
+#waitfor B 0 1 8
+#wait 3000
+#state
+#shot e2e/buttons.ppm
+#clear
+#down 75 110
+#up 75 110
+#wait 800
+#expect C bt 0 0
+#view 7
+#waitfor P 15
+#wait 300
+#clear
+#down 130 110
+#up 130 110
+#wait 800
+#expect C pw lock
+#view 3
+#wait 4500
+#shot e2e/mixer_out.ppm
+#clear
+#down 200 40
+#up 200 40
+#wait 1500
+#expect C ao next
+#shot e2e/mixer_out2.ppm
+#view 8
+#waitfor N i5-7400
+#wait 3000
+#shot e2e/hub.ppm
+#clear
+#down 380 190
+#up 380 190
+#wait 500
+#down 144 133
+#up 144 133
+#wait 2500
+#expect C fb 0 30
+#shot e2e/hub_boost.ppm
+#clear
+#down 380 190
+#up 380 190
+#wait 1500
+#expect C fb 0 0
+#view 10
+#wait 2500
+#shot e2e/messages.ppm

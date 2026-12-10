@@ -1,0 +1,489 @@
+NaviLink - what is new in each version
+======================================
+
+Newest first.
+
+
+What is new in 2.5
+------------------
+
+  - Tarkov map: your place in a raid of Escape from Tarkov on the
+    Navigon (Game screen > MAP; it opens by itself when a raid starts).
+    Press Tarkov's screenshot key: Tarkov writes where you are into the
+    screenshot's name, and NaviLink reads only that (and the game's logs
+    for the map). It shows the route through the quests you ticked
+    (Settings > Tarkov map), nearest first, to the extract; beside the
+    map the next objective, how far and which way. Done and Undo tick
+    objectives off; zoom in and out. Quests and extracts from tarkov.dev;
+    the map pictures from tarkov-dev-svg-maps (Shebuka and others,
+    CC BY-NC-SA 4.0). README.txt, part "Tarkov map", says how.
+  - (2.5, second build) Scav extracts on the map (violet) and in the
+    lists; the extract can be chosen on the Navigon (Extract, beside
+    the map); your dot moves at once after a screenshot; PvE counts as
+    soon as it is chosen; a bigger Tarkov map page in the settings,
+    which shows what the map is doing; fields in the settings that did
+    not always take the keys.
+  - (2.5, third build) The map no longer stays on the raid before: the
+    end of a raid is read from the game's notifications log, and every
+    new raid starts afresh. Map, on the Navigon's map, chooses the map by
+    hand until the next raid. Quests whose objectives are all done move
+    to "Completed". The settings window no longer stays over other
+    programs after Alt+Tab, and typing goes into it again.
+  - (2.5, fifth build) The settings window is a window of its own, made
+    as the main window is: its own taskbar button and place in Alt+Tab
+    and Win+Tab, it comes back when chosen there, it opens in front, it
+    is not over other programs, and typing goes into it.
+  - (2.5, sixth build) NaviLink.exe: Windows shows NaviLink as
+    "NaviLink" (Task Manager, the taskbar), not as "Python"; the
+    shortcuts and "Start with Windows" start it. After the PC slept, the
+    Navigon is found again by itself (the port is opened anew, also when
+    the Navigon answered and then went quiet for 25 seconds).
+
+
+What is new in 2.4
+------------------
+
+  - OBS on the Navigon: a new screen (in the menu, page 2) to start and
+    stop recording (with its time), go live or stop the stream (hold the
+    tile: a tap alone does nothing), mute the mic, and switch between up
+    to six scenes. It uses OBS's own remote control: in OBS, Tools >
+    WebSocket Server Settings > Enable WebSocket server, then Show
+    Connect Info and copy the password to NaviLink (Settings > OBS).
+  - Lyrics: tap the cover on the music screen. The words of the song, in
+    time, five lines at a time, the line being sung big; the small cover
+    goes back. They come from lrclib.net (free; the title and artist are
+    sent there), drawn on the PC, so any language shows. Songs without
+    timed words show their first lines; some songs have none. Settings >
+    Music & lyrics switches it off.
+  - Graphs: tap the CPU or GPU tile on the PC screen. Temperature and load
+    of the last 10 or 30 minutes (and the fans), with the highest and the
+    average. The PC keeps them, so they are there as soon as the Navigon
+    is connected.
+  - A new look for the PC app, in the Navigon's colours. Settings has a
+    page for each part, on the left. The main window has no Windows title
+    bar any more: drag it by its top; minimise and close are at the top
+    right, and the bottom right corner makes it larger or smaller. The
+    Settings and Buttons windows have the same top, with Close.
+    Settings > General switches back to Windows' title bar (from the next
+    start of NaviLink).
+  - Passwords are not kept as plain text: the Discord client secret, the
+    OBS password and Discord's permission key are encrypted by Windows
+    for your Windows account (as it does with saved Wi-Fi passwords).
+    "protected:..." in navilink_settings.txt is that. A password typed
+    into the file by hand is encrypted the next time NaviLink starts, and
+    so are navilink_discord_token.json and navilink_discord_channels.json
+    of an older NaviLink (the first time they are read).
+    Another Windows account (or PC) cannot read them: enter them again
+    there.
+  - The Navigon's menu in the PC app: two small Navigons (its two pages).
+    Drag a tile where it should go, also from one page to the other, or
+    into Hidden (right-click hides or shows one too). It reaches the
+    Navigon at once.
+  - Game mode picks the right game: launchers and anti-cheat programs
+    (BattlEye's GTA5_BE.exe, Easy Anti-Cheat, Rockstar's launcher) are not
+    taken for the game any more, and when another game is in front for
+    two seconds, Game mode follows it. Settings > Game mode shows the
+    program taken for the game now with a "Not a game" button, the
+    programs open now with "This is the game", and the two lists (always,
+    never). These count at once, without a restart.
+  - Message banners now also show over the Music screen (2.3 left them
+    out there).
+  - The settings on the Navigon (menu > Settings) show the eleven screens
+    six a row.
+  - Copy the new ManualReader.exe to the Navigon (the installer puts it in
+    the NaviLink folder). An older program on one side still works with
+    2.4 on the other, only without OBS, lyrics and graphs (and with a 2.3
+    PC program, the menu is set on the Navigon only).
+
+
+What is new in 2.3.1
+--------------------
+
+  - Discord messages also while Discord is on Do Not Disturb. Discord
+    sends no notifications then, so NaviLink listens to the channels
+    itself: direct messages and channels you had notifications from
+    (NaviLink remembers them), all direct messages and the mentions of
+    you elsewhere; and channels you name in Settings (all their
+    messages). A message shows once, also when both ways bring it.
+    Discord asks once more for permission (to read messages); if it says
+    no, the rest works as before. Off: NaviLink > Settings > Game mode
+    and messages.
+  - Names and messages in any language (Japanese, Romanian letters,
+    Cyrillic and so on): the PC draws the Messages screen and the
+    banners as pictures, so they show as written instead of "?". Emoji
+    show in the simple outline Windows draws them with.
+  - The sender's Discord profile picture in the circle beside each
+    message and in the banner (the first letter when there is none).
+  - Banners of new messages also show over the Music screen (2.3 left
+    them out there); a tap opens Messages, as on the other screens.
+  - A message that arrives again after the PC program restarts is no
+    longer taken for one the Navigon already had.
+  - The Navigon program changed too: copy the new ManualReader.exe to
+    the Navigon (the installer puts it in the NaviLink folder).
+
+
+What is new in 2.3
+------------------
+
+  - Game mode: when a game comes to the front, the Navigon switches to
+    its new Game screen: frames per second (FPS, the slowest 1 %, the
+    time of a frame, a minute of history), CPU and GPU with a BOOST
+    button for their fans, and the music (previous, play/pause, next).
+    When the game is closed, the Navigon goes back to the screen before.
+    Games from Steam and Epic are found by themselves; more (or fewer):
+    NaviLink > Settings > Game mode and messages.
+  - FPS counter: the installer's part "FPS counter for game mode" puts
+    Intel's PresentMon into tools\ and asks Windows once to add you to
+    the group "Performance Log Users" (PresentMon needs that to see the
+    frames). It counts from your next sign-in: sign out and in once.
+  - Discord messages: mentions and direct messages (what Discord would
+    show as a notification) on a new Messages screen, and as a banner
+    over any screen for 6 seconds; tap it to read. The banner waits while
+    your finger is on the screen, a choice is open, or a countdown runs.
+    Banners on/off, and while a game runs on/off: on the Messages screen
+    or in NaviLink > Settings. Discord asks once more for permission
+    (for the messages). Letters with accents show without them; emoji
+    are left out.
+  - The menu has ten screens now (Messages after Discord; Game at the
+    end): two pages. Hide the ones you do not use in Settings.
+  - Copy the new ManualReader.exe to the Navigon (the installer's last
+    page does it).
+
+
+What is new in 2.2
+------------------
+
+  - Choose which screens the Navigon's menu shows, and their order:
+      on the Navigon: menu > Settings (in the bar, beside Close). Tap a
+        screen, then "<- Move" / "Move ->", "Hide" / "Show"; "Reset"
+        puts everything back as at first.
+      on the PC: NaviLink > Settings > Navigon menu (tick a screen to
+        show it, Up / Down to move it). Needs the Navigon connected;
+        changes reach it at once.
+    The Navigon keeps the menu (navilink_menu.txt on it), also without
+    the PC; one screen at least stays in it. Copy the new
+    ManualReader.exe to the Navigon for it.
+
+
+What is new in 2.1
+------------------
+
+  - The Navigon's menu: back to big tiles, 4 x 2 for the eight screens,
+    and "Close NaviLink" as a bar below them (no empty place any more).
+    When there are more screens than fit, the bar gets arrows and the
+    page number (1 / 2), and the menu opens on the page of the screen
+    shown. Copy the new ManualReader.exe to the Navigon for it (the
+    installer's last page does it).
+
+
+What is new in 2.0.1
+--------------------
+
+  - Fan boost: 2.0 took LibreHardwareMonitor's "yes" for a "no". The fan
+    went to full speed, NaviLink said "did not take it", and the fan was
+    not given back. Now the answer is read right, a fan is always given
+    back to automatic when anything goes wrong, and tapping the fan
+    button to stop works even if NaviLink lost track of the boost.
+
+The Navigon program is the same as in 2.0.
+
+
+What is new in 2.0
+------------------
+
+  NaviLink 2.0 makes the Navigon a PC monitor and lets it control the
+  PC's fans; it follows 1.10 (there is no 1.11).
+
+  - A new screen: PC (in the menu). CPU and GPU (load, temperature,
+    clock / fans, power, a minute of history), memory and video memory,
+    network down and up, the disk (read, write, temperature) and the
+    fans. Copy the new ManualReader.exe to the Navigon for it (the
+    installer's last page does it).
+  - Fan boost: tap "CPU fan" or "GPU fans" on that screen and pick 30 s,
+    1 min or 5 min: those fans run at full speed, then go back to
+    automatic. Tap again to stop early. If NaviLink stops during a boost,
+    the fans go back to automatic too.
+  - For temperatures, fans and the boost the PC needs LibreHardwareMonitor
+    (see "PC screen and fan boost" below). Network, disk and memory work
+    without it.
+
+What is new in 1.10
+-------------------
+
+  - A new thing a button can do: "Switch to it, or start it" (focus in
+    the buttons file). Like clicking a program on the taskbar: if it is
+    open, its window comes to the front (restored if it was minimized);
+    if not, it starts. Tapped again while it is in front: its next
+    window, or it minimizes. E.g. a Vivaldi button: focus vivaldi.exe
+  - Programs that Windows knows by name (as Win+R does: vivaldi.exe,
+    chrome.exe ...) are found without their whole path, for "run" too,
+    and for the picture "app".
+  - A cable speed test: Start menu > "NaviLink cable speed test" (or
+    NaviLink-SpeedTest.bat, or: python -m navilink --speedtest). Start
+    NaviLink on the Navigon and quit the NaviLink app on the PC first.
+    It sends the Navigon colour pictures for about 25 seconds and says
+    how many KB a second got through, and how many whole screens a
+    second that would be.
+
+The Navigon program is the same as in 1.7.
+
+
+What is new in 1.9
+------------------
+
+The music screen shows YouTube Music, Spotify and other music apps:
+
+  - Everything that Windows' own media controls know is used now (what
+    shows above the volume when you press a media key), not only
+    browsers: the YouTube Music app or site, Spotify, Apple Music, VLC,
+    the Media Player ... When several play, the one Windows shows wins.
+    The NaviLink window names the app ("YouTube Music", "Spotify").
+  - NaviLink-Setup.exe now installs the packages this needs (it never
+    did before, so this music never showed). Existing installations:
+    run NaviLink-Setup.exe again, or click Install on the banner in the
+    NaviLink window.
+
+The Navigon program is the same as in 1.7.
+
+
+What is new in 1.8
+------------------
+
+Buttons can show the real icon of the program they start:
+
+  - Picture "app" (at the top of the list in the Buttons editor): the
+    icon of the program the button starts, e.g. Steam for a button that
+    opens steam://open/main, or the game for a button that starts it.
+  - Or any picture file: "File..." next to the picture in the editor
+    (.png, .ico, .jpg ...).
+  - Shown in the button's one colour, like the other pictures: the
+    shape of the icon, its light parts full and its dark parts fainter.
+    The editor's preview shows how it will look.
+  - If the program or the file is not found, the button shows the first
+    letter of its name, as before.
+
+The Navigon program is the same as in 1.7.
+
+
+What is new in 1.7.1
+--------------------
+
+  - Tidier folders: the PC program is in its own folder, pc\navilink\,
+    instead of 19 files next to your settings (see "What is in this
+    folder"). Installed, NaviLink's folder now holds only NaviLink.pyw,
+    your settings and buttons, the README and licence, and the folders
+    navilink, navigon and env. Updating with NaviLink-Setup.exe removes
+    the files of the old layout.
+  - The Navigon program's source is in navigon-src\ (was source\).
+  - Nothing works differently: a test checks that the Navigon gets the
+    very same bytes as from 1.7. The Navigon program is the same.
+
+
+What is new in 1.7
+------------------
+
+A new look on the Navigon for everything around the connection, in the
+style of its other screens, with the NaviLink logo and "by RedZone02":
+
+  - Starting: the logo, with what NaviLink is doing and its version.
+  - Waiting for the PC: a picture of the Navigon, the cable and the PC.
+    What works is green; what is missing is marked (the plug swings
+    loose without the cable; the line to the PC moves in amber while
+    NaviLink waits for the PC program). Under it one sentence says what
+    to do. The buttons: Restart USB (with the seconds until NaviLink
+    restarts the USB link by itself), Clock and Focus (both work
+    without the PC), and the menu and Close at the top.
+  - Connected: the line to the PC turns green and the music screen
+    opens a second later.
+  - A USB problem, "Unplug the USB cable to finish" and Closing have the
+    same look; the error message is the Navigon's own.
+  - Devices that cannot show the newer screens keep the old plain one.
+
+To get it: run NaviLink-Setup.exe and let it copy NaviLink to the Navigon
+(or copy navigon\ManualReader.exe yourself, as before). The PC program
+is the same as in 1.6.6.
+
+
+What is new in 1.6.6
+--------------------
+
+  - Inside, the PC program is in one file per feature now (then pc\nl_*.py:
+    the mixer, the buttons, the weather, Discord, the USB link ...; see
+    "What is in this folder"), instead of one file of 6,500 lines. It
+    works exactly as before: a test checks that the Navigon gets the
+    very same bytes as from 1.6.5.
+
+
+What is new in 1.6.5
+--------------------
+
+  - NaviLink is open source now, under the MIT licence (LICENSE.txt):
+    anyone may use, change and share it, as long as the copyright notice
+    and the licence stay with it. NaviLink-Setup.exe shows the licence
+    before installing ("I Agree").
+  - The About tab lists what NaviLink is built on and the services it
+    uses, without the licence of each ("Licences" opens them all).
+
+
+What is new in 1.6.3
+--------------------
+
+  - An About tab in the NaviLink window (next to Overview; also
+    "About NaviLink" in the icon's menu): who made NaviLink, the
+    versions on the PC and on the Navigon, and what NaviLink is built
+    on, with the licence of each part. "Licence texts" opens
+    THIRD-PARTY-NOTICES.txt.
+  - Settings > Apps shows RedZone02 as the publisher of NaviLink.
+
+
+What is new in 1.6.2
+--------------------
+
+  - NaviLink-Setup.exe: the one file above, instead of folders and .bat
+    files. (1.6.1 needed a .bat file to make it first; not any more.)
+  - The app is the same as in 1.6; it now also quits when the installer
+    asks it to (before updating it).
+
+
+What is new in 1.6
+------------------
+
+A new look for the NaviLink window on the PC, and no more text files to
+edit by hand:
+
+  - The window is dark now, like the Navigon's screens. At the top, the
+    state (green dot = connected). Below it, three cards: the Navigon
+    (connected or not, on which COM port), what is playing, and this PC
+    (CPU, GPU and memory, with bars). Under them, what NaviLink has been
+    doing ("Activity"); problems are in orange there.
+  - Settings... opens a window with everything from
+    navilink_settings.txt: Start with Windows, the town and C / F for the
+    weather, the two Discord values (the secret is hidden until you
+    click Show), "Forget the Discord permission", and which Power buttons
+    may be used. Save, and NaviLink PC starts again by itself with the
+    new settings (the window stays open; the Navigon reconnects within
+    seconds).
+  - Buttons... opens an editor for your buttons: the list on the left
+    (in the order the Navigon shows them, with the page each is on), and
+    the chosen button on the right with a preview, its name, picture,
+    colour (click a dot) and what it does. "Browse..." picks a program
+    or file. Add, Duplicate, Delete and the arrows to change the order.
+    A mistake (e.g. a key NaviLink does not know) is shown in red before
+    saving. Save, and the Navigon shows the buttons a few seconds later.
+  - Both are also in the icon's right-click menu.
+  - The text files are still there and still work the same way, if you
+    prefer them: the windows keep your notes in them when they save.
+
+Only the PC side has changed: copy the pc folder over the old one. The
+Navigon program (navigon\ManualReader.exe) is the same as in 1.5.
+
+
+What is new in 1.5
+------------------
+
+  - Buttons: a new screen with buttons you choose, 8 to a page, each with
+    a picture, a name and a colour. A button can start a program, open a
+    file, folder or web page, press keys (e.g. Win+Shift+S), type text,
+    switch the sound output, run a script or lock the PC. They are in
+    pc\navilink_buttons.txt; see "Buttons" below.
+  - Power: a new screen with Lock, Sleep, Restart and Shut down. All but
+    Lock want a second tap within 3 seconds; Restart and Shut down give
+    the PC 5 seconds. See "Power" below.
+  - Sound output: the mixer now shows which output plays the sound
+    (speakers, headphones, TV ...) at the top. Tap it for the next one.
+  - The menu has 8 tiles now: Music, Discord, Mixer, Focus, Clock,
+    Buttons, Power, Close.
+
+Both sides have changed: copy navigon\ManualReader.exe to the Navigon
+and the pc folder over the old one (no need to run Setup again).
+
+
+What is new in 1.4.1
+--------------------
+
+  - The driver once, not once per USB socket. Until now the Navigon gave
+    the PC no serial number, so Windows told it apart by the USB socket it
+    was in: every new socket meant choosing "USB Serial Device" in Device
+    Manager again (that is why it was COM3 in one socket and COM4 in
+    another). NaviLink now gives it one ("NAVILINK0001") while it runs, so
+    Windows knows it as the same device in every socket.
+    To Windows it is a new device the first time, so choose the driver
+    ONE more time (the steps are under "The driver" below). After that,
+    any USB socket works by itself. Its COM number may change once.
+  - "Restart" in the window no longer ends in an error window: the old
+    copy now waits until it has really finished before the new one starts.
+
+Both sides have changed: copy navigon\ManualReader.exe to the Navigon
+and the pc folder over the old one (no need to run Setup again).
+
+
+What is new in 1.4
+------------------
+
+The PC side is now an app: NaviLink, with its own window and an icon among
+the hidden icons next to the clock (the arrow ^ on the taskbar). No black
+console window any more.
+
+  - The icon's colour says how things are: green = connected to the
+    Navigon, orange = found but not answering, grey = waiting for it,
+    red = stopped. Pointing at it says the same in words.
+  - Click the icon to open the window: the state, the temperatures and
+    what is playing, and the messages that used to be in the console.
+  - Minimizing the window or closing it with X puts it back into the
+    hidden icons; NaviLink keeps running. To stop it: "Quit" in the
+    window, or right-click the icon > "Quit NaviLink".
+  - Right-click the icon: Start with Windows (on / off), Settings,
+    Restart (after changing the settings), Quit.
+  - Starting it a second time just opens the window of the one that runs.
+  - (In 1.4 the Navigon program stayed as in 1.3.1.)
+
+The console version (pc\NaviLink-PC.bat) is still there, for when
+something needs looking into. Do not run both at once: only one of them
+can have the Navigon's port.
+
+
+What is new in 1.3.1
+--------------------
+
+Only the Navigon program has changed (navigon\ManualReader.exe); the PC
+side is the same as in 1.3.
+
+The white screen and restart when the cable comes out (or when the PC
+goes away) was not NaviLink crashing. It was the Navigon's own menu
+program doing what it always does after a PC connection: once a PC has
+had the Navigon on USB, the end of that connection makes it count down
+"Reboot in 3 s ... 1 s" and restart the device. (Normally it is right
+to: the PC had its storage.) Its rule was read from the copy of it in
+navilink_extra.bin. 1.3.1 deals with it in two ways:
+
+  - While NaviLink has the USB port, every "a PC has the Navigon" signal
+    of the system is answered for the menu program right away with "that
+    is over" - before it acts on it. So it never gets ready to restart,
+    and pulling the cable is nothing to it. From the moment NaviLink puts
+    the normal drive mode back, the menu program works as always.
+  - When the PC stops talking while the cable stays in (the PC program
+    was closed, the PC went to sleep), NaviLink no longer starts its USB
+    link over (that looked like the end of a PC connection too). It
+    waits; the PC program finds it again on the same port.
+
+The log on the Navigon (navilink_log.txt) now has lines that begin with
+"guard:" and "menu program:" for this.
+
+
+What is new in 1.3
+------------------
+
+The button at the top right of every screen (it was the X) opens the
+menu: six tiles for the five modes and "Close". The Navigon remembers the
+mode you chose last, also for the next start.
+
+  - Music works as in 1.2. When nothing has played for three minutes it
+    shows the clock; when music starts again it comes back by itself
+    (or tap the clock).
+  - Focus and Clock work without the PC too (the clock then uses the
+    Navigon's own time; the weather needs the PC). While the cable is in
+    they keep the screen on.
+  - Discord needs a small one-time setup, see "Discord panel" below.
+  - The mixer needs one extra Python package, see "Mixer" below.
+
+Nothing about the USB link has changed.

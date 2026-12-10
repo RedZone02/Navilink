@@ -1,0 +1,69 @@
+# 1.6: the screen around the link, in every state, and its buttons
+#connected 0
+#cable 1
+#usbok 1
+#error -
+#view 1
+#screen 20
+#shot shots/link_waiting.ppm
+#tick 480
+#shot shots/link_waiting2.ppm
+# the Clock button opens the clock (it works without the PC), Focus the timer
+#down 240 228
+#up 240 228
+#screen 5
+#viewis 5
+#view 1
+#screen 20
+#down 400 228
+#up 400 228
+#screen 4
+#view 1
+# the menu button opens the menu
+#down 394 36
+#up 394 36
+#screen 0
+#view 1
+# Restart USB: a message of the moment instead of the second line
+#down 90 228
+#up 90 228
+#shot shots/link_flash.ppm
+#flash -
+# no cable: two buttons, Clock and Focus
+#cable 0
+#screen 20
+#shot shots/link_nocable.ppm
+#down 100 228
+#up 100 228
+#screen 5
+#view 1
+#cable 1
+# the USB link does not work
+#error USB serial port did not appear
+#shot shots/link_error.ppm
+#error -
+# Restart USB with its countdown (the automatic restart comes 8 s after the cable went in; 6 s to go)
+#autorestart 6
+#shot shots/link_waiting3.ppm
+# the PC is heard: "Connected" for a moment, then the music
+#connected 1
+#splash
+#tick 300
+#screen 20
+#shot shots/link_connecting.ppm
+#tick 500
+#screen 20
+#shot shots/link_connected.ppm
+#tick 600
+#screen 1
+# starting, unplugging, closing
+#run starting
+#startmsg Starting the USB link...
+#screen 20
+#shot shots/link_starting.ppm
+#run unplug
+#shot shots/link_unplug.ppm
+#run closing
+#shot shots/link_closing.ppm
+#run running
+#state

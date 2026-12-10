@@ -1,0 +1,48 @@
+# 2.1: the menu: 8 modes a page (4 x 2), Close in the bar below; pages when there are more
+#connected 1
+#tick 100
+#view 1
+#menu
+#shot chk/menu.ppm
+#menupage 0
+# a tile of the second row (2.3: Messages is third, so this is Power)
+#down 410 166
+#up 410 166
+#viewis 7
+# eleven modes: two pages; the menu opens on the page of the mode shown
+#menulist 11
+#view 2
+#menu
+#menupage 0
+#down 144 244
+#up 144 244
+#menupage 1
+#shot chk/menu_page2.ppm
+# the first tile of page 2 is the ninth mode of the list
+#down 62 58
+#up 62 58
+#viewis 1
+#view 2
+#menu
+#menupage 0
+# the page before the first: stays
+#down 32 244
+#up 32 244
+#menupage 0
+# the empty places of the last page do nothing
+#down 144 244
+#up 144 244
+#menupage 1
+#down 300 166
+#up 300 166
+#menupage 1
+#screen 0
+# the mode shown on page 2 opens the menu there
+#down 62 58
+#up 62 58
+#viewis 1
+#menulist 11
+#view 3
+#menu
+#menupage 0
+#menulist 8

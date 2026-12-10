@@ -1,0 +1,22 @@
+# made by NaviLink while it runs (your settings, logs, tokens: never commit these)
+navilink_settings.txt
+navilink_buttons.txt
+navilink_*.json
+navilink_*_log*.txt
+navilink_pc_log*.txt
+navilink_error.txt
+tarkov_data_*.json
+discord_token*.json
+pc/env/
+__pycache__/
+*.pyc
+# made by the tests and builds
+tests/chk/
+tests/shots/
+tests/trayout/
+tests/fuzzfs/
+tests/screens
+tests/fuzz
+tests/NaviLink-Setup-test.exe
+installer/launcher/launcher.res
+NaviLink-Setup*.exe

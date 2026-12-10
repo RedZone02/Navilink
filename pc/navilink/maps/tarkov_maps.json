@@ -1,0 +1,1998 @@
+{
+ "aliases": {
+  "ground-zero-21": "ground-zero",
+  "night-factory": "factory",
+  "the-lab-dark": "the-lab"
+ },
+ "maps": {
+  "customs": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     698,
+     -307
+    ],
+    [
+     -372,
+     237
+    ]
+   ],
+   "box": [
+    1.828000000000003,
+    63.57922210954588,
+    255.73,
+    128.8115557809082
+   ],
+   "image": "customs.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          243,
+          190
+         ],
+         [
+          165,
+          125
+         ],
+         "dorms"
+        ],
+        [
+         [
+          116,
+          -83
+         ],
+         [
+          72,
+          -170
+         ],
+         "mechanic"
+        ],
+        [
+         [
+          356,
+          -30
+         ],
+         [
+          341,
+          -84
+         ],
+         "switch 2nd"
+        ],
+        [
+         [
+          334,
+          -52
+         ],
+         [
+          321,
+          -59
+         ],
+         "switch 2nd"
+        ],
+        [
+         [
+          589,
+          10
+         ],
+         [
+          577,
+          -1
+         ],
+         "scav checkpoint"
+        ],
+        [
+         [
+          580,
+          -104
+         ],
+         [
+          532,
+          -134
+         ],
+         "dead scav warehouse"
+        ],
+        [
+         [
+          625,
+          -120
+         ],
+         [
+          599,
+          -139
+         ],
+         "pump 2nd"
+        ]
+       ],
+       "height": [
+        2.7,
+        6.5
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          580,
+          -104
+         ],
+         [
+          532,
+          -134
+         ],
+         "dead scav warehouse"
+        ],
+        [
+         [
+          -199,
+          -90
+         ],
+         [
+          -223,
+          -131
+         ],
+         "big red 2nd"
+        ],
+        [
+         [
+          239,
+          3
+         ],
+         [
+          169,
+          -160
+         ],
+         "skeleton"
+        ],
+        [
+         [
+          336,
+          -56
+         ],
+         [
+          316,
+          -95
+         ],
+         "switch snipe"
+        ],
+        [
+         [
+          584,
+          -46
+         ],
+         [
+          556,
+          -92
+         ],
+         "USEC 2nd"
+        ],
+        [
+         [
+          93,
+          0
+         ],
+         [
+          65,
+          -22
+         ],
+         "construction 2nd"
+        ]
+       ],
+       "height": [
+        5.7,
+        1000
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          497,
+          -44
+         ],
+         [
+          450,
+          -90
+         ],
+         "chemical warehouse sniper scav"
+        ]
+       ],
+       "height": [
+        14,
+        15
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          73,
+          57
+         ],
+         [
+          22,
+          -38
+         ],
+         "warehouse 17"
+        ]
+       ],
+       "height": [
+        3.9,
+        7.6
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          119,
+          -57
+         ],
+         [
+          100,
+          -42
+         ],
+         "boiler"
+        ]
+       ],
+       "height": [
+        4.4,
+        6.5
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          279,
+          -79
+         ],
+         [
+          246,
+          -1.4
+         ],
+         "oilrig & panda"
+        ]
+       ],
+       "height": [
+        4.6,
+        7.9
+       ]
+      }
+     ],
+     "image": "customs-Second_Floor.png",
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          243,
+          190
+         ],
+         [
+          165,
+          125
+         ],
+         "dorms"
+        ]
+       ],
+       "height": [
+        5.7,
+        1000
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          73,
+          -73
+         ],
+         [
+          22,
+          -38
+         ],
+         "warehouse 17"
+        ]
+       ],
+       "height": [
+        7.7,
+        11.3
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          126,
+          -64
+         ],
+         [
+          88,
+          -35
+         ],
+         "boiler"
+        ]
+       ],
+       "height": [
+        6.7,
+        11.6
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          279,
+          -79
+         ],
+         [
+          246,
+          -1.4
+         ],
+         "oilrig & panda"
+        ]
+       ],
+       "height": [
+        8.0,
+        11.1
+       ]
+      }
+     ],
+     "image": "customs-Third_Floor.png",
+     "name": "3rd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          279,
+          -79
+         ],
+         [
+          246,
+          -1.4
+         ],
+         "oilrig & panda"
+        ]
+       ],
+       "height": [
+        11.2,
+        54.7
+       ]
+      }
+     ],
+     "image": null,
+     "name": "4th Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          635,
+          -137
+         ],
+         [
+          620,
+          -125
+         ],
+         "zb-1011"
+        ],
+        [
+         [
+          473,
+          -122
+         ],
+         [
+          458,
+          -110
+         ],
+         "zb-1012"
+        ],
+        [
+         [
+          314,
+          -173
+         ],
+         [
+          308,
+          -184
+         ],
+         "old gas"
+        ],
+        [
+         [
+          349,
+          -88
+         ],
+         [
+          323,
+          -32
+         ],
+         "switch basement"
+        ],
+        [
+         [
+          219,
+          -158
+         ],
+         [
+          193,
+          -137
+         ],
+         "zb-013"
+        ],
+        [
+         [
+          122,
+          -61
+         ],
+         [
+          88,
+          -40
+         ],
+         "boiler room"
+        ]
+       ],
+       "height": [
+        -1000,
+        0.5
+       ]
+      }
+     ],
+     "image": "customs-Underground_Level.png",
+     "name": "Underground"
+    }
+   ],
+   "rotation": 180,
+   "size": [
+    2048,
+    1032
+   ],
+   "transform": [
+    0.239,
+    168.65,
+    0.239,
+    136.35
+   ]
+  },
+  "factory": {
+   "author": "Shebuka",
+   "base": "Ground_Floor",
+   "bounds": [
+    [
+     77,
+     -64.5
+    ],
+    [
+     -65.5,
+     67.4
+    ]
+   ],
+   "box": [
+    10.105400000000003,
+    13.948270349437323,
+    214.8651,
+    231.96995930112536
+   ],
+   "image": "factory.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "height": [
+        3,
+        6
+       ]
+      }
+     ],
+     "image": "factory-Second_Floor.png",
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        6,
+        10000
+       ]
+      }
+     ],
+     "image": "factory-Third_Floor.png",
+     "name": "3rd Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        -10000,
+        -1
+       ]
+      }
+     ],
+     "image": "factory-Basement.png",
+     "name": "Tunnels"
+    }
+   ],
+   "rotation": 90,
+   "size": [
+    1897,
+    2048
+   ],
+   "transform": [
+    1.629,
+    119.9,
+    1.629,
+    139.3
+   ]
+  },
+  "ground-zero": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     249,
+     -124
+    ],
+    [
+     -99,
+     364
+    ]
+   ],
+   "box": [
+    36.82400000000001,
+    0.3460595505463857,
+    182.35199999999998,
+    255.26788089890724
+   ],
+   "image": "ground-zero.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "height": [
+        28,
+        32.3
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          98,
+          216
+         ],
+         [
+          91,
+          228
+         ],
+         "m showroom"
+        ]
+       ],
+       "height": [
+        26,
+        31
+       ]
+      }
+     ],
+     "image": "ground-zero-Second_Floor.png",
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        32.3,
+        1000
+       ]
+      }
+     ],
+     "image": "ground-zero-Third_Floor.png",
+     "name": "3rd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          117,
+          -100
+         ],
+         [
+          43,
+          190
+         ],
+         "garage"
+        ],
+        [
+         [
+          143,
+          49
+         ],
+         [
+          117,
+          80
+         ],
+         "underpass"
+        ]
+       ],
+       "height": [
+        -1000,
+        21
+       ]
+      }
+     ],
+     "image": "ground-zero-Underground_Level.png",
+     "name": "Garage"
+    }
+   ],
+   "rotation": 180,
+   "size": [
+    1463,
+    2048
+   ],
+   "transform": [
+    0.524,
+    167.3,
+    0.524,
+    65.1
+   ]
+  },
+  "icebreaker": {
+   "author": "TarkovBOT.eu",
+   "base": null,
+   "bounds": [
+    [
+     77,
+     -64.5
+    ],
+    [
+     -65.5,
+     67.4
+    ]
+   ],
+   "image": null,
+   "layers": [
+    {
+     "extents": [
+      {
+       "height": [
+        18.92,
+        19.56
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Infirmary"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        19.57,
+        22.1
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Helipad"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        22.2,
+        25.2
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Gym/Canteen"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        25.3,
+        28.2
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Accommodation (lower)"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        28.3,
+        31.3
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Accommodation (mid)"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        31.4,
+        34.4
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Accommodation (upper)"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        34.5,
+        37.5
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Officers' Deck"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        37.6,
+        40.6
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Stairs (blocked)"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        40.7,
+        43.7
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Bridge"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        43.8,
+        10000
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Bridge Roof"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        -10000,
+        3.5
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Control Room"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        3.6,
+        5.6
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Engine Room"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        5.7,
+        8.7
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Engine Room (upper)"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        8.8,
+        11.8
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Fuel Pumps (lower)"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        11.9,
+        14.9
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Fuel Pumps"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        15,
+        18.93
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Storage/Security"
+    }
+   ],
+   "rotation": 180,
+   "transform": [
+    2.0,
+    125.0,
+    3.5,
+    91.0
+   ]
+  },
+  "interchange": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     598,
+     -442
+    ],
+    [
+     -433,
+     426
+    ]
+   ],
+   "box": [
+    -7.8700000000000045,
+    17.757531614629684,
+    273.215,
+    229.4449367707406
+   ],
+   "image": "interchange.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          120,
+          218
+         ],
+         [
+          -222,
+          -327
+         ],
+         "mall"
+        ]
+       ],
+       "height": [
+        25,
+        34
+       ]
+      }
+     ],
+     "image": "interchange-First_Floor.png",
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          120,
+          218
+         ],
+         [
+          -222,
+          -327
+         ],
+         "mall"
+        ]
+       ],
+       "height": [
+        34,
+        1000
+       ]
+      }
+     ],
+     "image": "interchange-Second_Floor.png",
+     "name": "3rd Floor"
+    }
+   ],
+   "rotation": 180,
+   "size": [
+    2048,
+    1720
+   ],
+   "transform": [
+    0.265,
+    150.6,
+    0.265,
+    134.6
+   ]
+  },
+  "lighthouse": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     515,
+     -998
+    ],
+    [
+     -545,
+     725
+    ]
+   ],
+   "box": [
+    -102.94060045506836,
+    -199.60000000000002,
+    211.88120091013673,
+    344.6
+   ],
+   "image": "lighthouse.png",
+   "layers": [],
+   "rotation": 180,
+   "size": [
+    1259,
+    2048
+   ],
+   "transform": [
+    0.2,
+    0,
+    0.2,
+    0
+   ]
+  },
+  "reserve": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     289,
+     -293
+    ],
+    [
+     -303,
+     244
+    ]
+   ],
+   "box": [
+    7.845000000000013,
+    29.68012820949221,
+    233.83999999999997,
+    215.1497435810156
+   ],
+   "image": "reserve.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          1,
+          164
+         ],
+         [
+          -17,
+          199
+         ],
+         "dome"
+        ]
+       ],
+       "height": [
+        22.1,
+        25.7
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -77,
+          26
+         ],
+         [
+          -177,
+          106
+         ],
+         "pawns"
+        ],
+        [
+         [
+          62,
+          59
+         ],
+         [
+          51,
+          108
+         ],
+         "checkpoint fence tower"
+        ]
+       ],
+       "height": [
+        -3.5,
+        -0.64
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -104,
+          -37
+         ],
+         [
+          -177,
+          5
+         ],
+         "black bishop"
+        ]
+       ],
+       "height": [
+        -3.5,
+        -0.64
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -47,
+          -47
+         ],
+         [
+          -85,
+          -18
+         ],
+         "white bishop"
+        ]
+       ],
+       "height": [
+        -3.9,
+        -0.6
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -19.91,
+          -13
+         ],
+         [
+          -78,
+          39
+         ],
+         "white king"
+        ]
+       ],
+       "height": [
+        -4.3,
+        -2.2
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          99,
+          -50
+         ],
+         [
+          -2,
+          7
+         ],
+         "knights"
+        ]
+       ],
+       "height": [
+        -3.8,
+        -1.1
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          191,
+          -175
+         ],
+         [
+          137,
+          -120
+         ],
+         "train depot"
+        ]
+       ],
+       "height": [
+        -1.9,
+        11.3
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -109,
+          -156
+         ],
+         [
+          -119,
+          -147
+         ],
+         "towers"
+        ],
+        [
+         [
+          289,
+          -92
+         ],
+         [
+          299,
+          -82
+         ],
+         "towers"
+        ],
+        [
+         [
+          3,
+          -210
+         ],
+         [
+          -7,
+          -200
+         ],
+         "towers"
+        ],
+        [
+         [
+          195,
+          -260
+         ],
+         [
+          185,
+          -250
+         ],
+         "towers"
+        ],
+        [
+         [
+          276,
+          17
+         ],
+         [
+          266,
+          27
+         ],
+         "towers"
+        ]
+       ],
+       "height": [
+        1,
+        8
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -128,
+          -139
+         ],
+         [
+          -146,
+          -120
+         ],
+         "scav lands"
+        ]
+       ],
+       "height": [
+        -4.1,
+        -1.2
+       ]
+      }
+     ],
+     "image": null,
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          1,
+          164
+         ],
+         [
+          -17,
+          199
+         ],
+         "dome"
+        ]
+       ],
+       "height": [
+        25.7,
+        29.3
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -77,
+          26
+         ],
+         [
+          -177,
+          106
+         ],
+         "pawns"
+        ]
+       ],
+       "height": [
+        -0.64,
+        2.23
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -104,
+          -37
+         ],
+         [
+          -177,
+          5
+         ],
+         "black bishop"
+        ]
+       ],
+       "height": [
+        -0.64,
+        2.23
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -47,
+          -47
+         ],
+         [
+          -85,
+          -18
+         ],
+         "white bishop"
+        ]
+       ],
+       "height": [
+        -0.6,
+        10
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -19.91,
+          -13
+         ],
+         [
+          -78,
+          39
+         ],
+         "white king"
+        ]
+       ],
+       "height": [
+        -2.2,
+        2.14
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          99,
+          -50
+         ],
+         [
+          -2,
+          7
+         ],
+         "knights"
+        ]
+       ],
+       "height": [
+        -1.1,
+        1.6
+       ]
+      }
+     ],
+     "image": null,
+     "name": "3rd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          1,
+          164
+         ],
+         [
+          -17,
+          199
+         ],
+         "dome"
+        ]
+       ],
+       "height": [
+        29.3,
+        36
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -77,
+          26
+         ],
+         [
+          -177,
+          106
+         ],
+         "pawns"
+        ]
+       ],
+       "height": [
+        2.23,
+        5
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -19.91,
+          -13
+         ],
+         [
+          -78,
+          39
+         ],
+         "white king"
+        ]
+       ],
+       "height": [
+        2.15,
+        6.6
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          99,
+          -50
+         ],
+         [
+          -2,
+          7
+         ],
+         "knights"
+        ]
+       ],
+       "height": [
+        1.6,
+        4.7
+       ]
+      }
+     ],
+     "image": null,
+     "name": "4th Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          -77,
+          26
+         ],
+         [
+          -177,
+          106
+         ],
+         "pawns"
+        ]
+       ],
+       "height": [
+        5,
+        9.5
+       ]
+      }
+     ],
+     "image": null,
+     "name": "5th Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          128,
+          -208
+         ],
+         [
+          18,
+          -33
+         ],
+         "storage bunker"
+        ],
+        [
+         [
+          -46,
+          -42
+         ],
+         [
+          -176,
+          127
+         ],
+         "command bunkers"
+        ]
+       ],
+       "height": [
+        -10000,
+        -7.27
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -40,
+          124
+         ],
+         [
+          -124,
+          189
+         ],
+         "D2"
+        ]
+       ],
+       "height": [
+        -10000,
+        -12
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          23,
+          173
+         ],
+         [
+          -65,
+          189
+         ],
+         "dome tunnels"
+        ]
+       ],
+       "height": [
+        -10000,
+        18
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          74,
+          -196
+         ],
+         [
+          19,
+          -149
+         ],
+         "bunker hermetic door bunkers"
+        ]
+       ],
+       "height": [
+        -7.27,
+        -3.2
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -246,
+          -79
+         ],
+         [
+          -274,
+          -53
+         ],
+         "E1 bunkers"
+        ],
+        [
+         [
+          238,
+          -26
+         ],
+         [
+          126,
+          45
+         ],
+         "bunkers"
+        ]
+       ],
+       "height": [
+        -11,
+        -4.6
+       ]
+      }
+     ],
+     "image": "reserve-Bunkers.png",
+     "name": "Bunkers"
+    }
+   ],
+   "rotation": 180,
+   "size": [
+    2048,
+    1884
+   ],
+   "transform": [
+    0.395,
+    122.0,
+    0.395,
+    137.65
+   ]
+  },
+  "shoreline": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     504,
+     -415
+    ],
+    [
+     -1056,
+     618
+    ]
+   ],
+   "box": [
+    2.5600000000000165,
+    44.71783597894216,
+    249.60000000000002,
+    165.24432804211568
+   ],
+   "image": "shoreline.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "height": [
+        -1,
+        2
+       ]
+      }
+     ],
+     "image": "shoreline-Second_Floor.png",
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        2,
+        1000
+       ]
+      }
+     ],
+     "image": "shoreline-Third_Floor.png",
+     "name": "3rd Floor"
+    },
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          -137,
+          -68
+         ],
+         [
+          -237,
+          -104
+         ],
+         "west wing"
+        ],
+        [
+         [
+          -234,
+          -134
+         ],
+         [
+          -268,
+          -163
+         ],
+         "admin"
+        ]
+       ],
+       "height": [
+        -1000,
+        -5
+       ]
+      }
+     ],
+     "image": "shoreline-Underground_Level.png",
+     "name": "Underground"
+    }
+   ],
+   "rotation": 180,
+   "size": [
+    2048,
+    1356
+   ],
+   "transform": [
+    0.16,
+    83.2,
+    0.16,
+    111.1
+   ]
+  },
+  "streets-of-tarkov": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     323,
+     -295
+    ],
+    [
+     -280,
+     532
+    ]
+   ],
+   "box": [
+    -122.54845400115609,
+    -112.10000000000002,
+    228.75690800231217,
+    314.26
+   ],
+   "image": "streets-of-tarkov.png",
+   "layers": [
+    {
+     "extents": [
+      {
+       "height": [
+        10,
+        15
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -190,
+          222
+         ],
+         [
+          -162,
+          237.5
+         ],
+         "accountant building"
+        ]
+       ],
+       "height": [
+        5,
+        10
+       ]
+      }
+     ],
+     "image": "streets-of-tarkov-Second_Floor.png",
+     "name": "2nd Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        15,
+        20
+       ]
+      }
+     ],
+     "image": "streets-of-tarkov-Third_Floor.png",
+     "name": "3rd Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        20,
+        25
+       ]
+      }
+     ],
+     "image": "streets-of-tarkov-Fourth_Floor.png",
+     "name": "4th Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        25,
+        10000
+       ]
+      }
+     ],
+     "image": "streets-of-tarkov-Fifth_Floor.png",
+     "name": "5th Floor"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        -10000,
+        -6
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          -13,
+          -16
+         ],
+         [
+          28,
+          33
+         ],
+         "center parking"
+        ]
+       ],
+       "height": [
+        -10000,
+        0
+       ]
+      },
+      {
+       "bounds": [
+        [
+         [
+          151,
+          344
+         ],
+         [
+          275,
+          418
+         ],
+         "concordia"
+        ]
+       ],
+       "height": [
+        -10000,
+        2
+       ]
+      }
+     ],
+     "image": "streets-of-tarkov-Underground_Level.png",
+     "name": "Underground"
+    }
+   ],
+   "rotation": 180,
+   "size": [
+    1491,
+    2048
+   ],
+   "transform": [
+    0.38,
+    0,
+    0.38,
+    0
+   ]
+  },
+  "terminal": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     463,
+     -580
+    ],
+    [
+     -433,
+     475
+    ]
+   ],
+   "box": [
+    -92.6,
+    -115.87152493335142,
+    179.2,
+    210.74304986670285
+   ],
+   "image": "terminal.png",
+   "layers": [],
+   "rotation": 180,
+   "size": [
+    1741,
+    2048
+   ],
+   "transform": [
+    0.2,
+    0,
+    0.2,
+    0
+   ]
+  },
+  "the-lab": {
+   "author": "Tarkov.dev",
+   "base": null,
+   "bounds": [
+    [
+     -80,
+     -477
+    ],
+    [
+     -287,
+     -193
+    ]
+   ],
+   "image": null,
+   "layers": [
+    {
+     "extents": [
+      {
+       "bounds": [
+        [
+         [
+          -101,
+          -422
+         ],
+         [
+          -271,
+          -270
+         ]
+        ]
+       ],
+       "height": [
+        3,
+        10000
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Second Level"
+    },
+    {
+     "extents": [
+      {
+       "height": [
+        -10000,
+        -0.9
+       ]
+      }
+     ],
+     "image": null,
+     "name": "Technical"
+    }
+   ],
+   "rotation": 270,
+   "transform": [
+    0.575,
+    281.2,
+    0.575,
+    193.7
+   ]
+  },
+  "the-labyrinth": {
+   "author": "Tarkov.dev",
+   "base": null,
+   "bounds": [
+    [
+     -52,
+     -37
+    ],
+    [
+     53,
+     76
+    ]
+   ],
+   "image": null,
+   "layers": [],
+   "rotation": 270,
+   "transform": [
+    2.115,
+    85.5,
+    2.115,
+    128.0
+   ]
+  },
+  "woods": {
+   "author": "Shebuka",
+   "base": "Ground_Level",
+   "bounds": [
+    [
+     646,
+     -914
+    ],
+    [
+     -761,
+     442
+    ]
+   ],
+   "box": [
+    -6.7735273506185365,
+    -1.6970000000000312,
+    260.7795547012371,
+    251.53800000000004
+   ],
+   "image": "woods.png",
+   "layers": [],
+   "rotation": 180,
+   "size": [
+    2048,
+    1975
+   ],
+   "transform": [
+    0.1855,
+    112.95,
+    0.1855,
+    167.85
+   ]
+  }
+ },
+ "source": "tarkov.dev (maps.json, MIT) and tarkov-dev-svg-maps (CC BY-NC-SA 4.0)"
+}
