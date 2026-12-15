@@ -19,6 +19,7 @@ python3 mkbuttons.py bscript.txt btest.txt > /dev/null
 python3 make_face_checks.py && ./screens face_checks.txt chk | tail -1 | sed "s/^/pictures of the senders: /"
 python3 make_v24_checks.py && ./screens v24_checks.txt chk | tail -1 | sed "s/^/OBS, menu of eleven, graphs: /"
 python3 make_v25_checks.py && ./screens v25_checks.txt chk | tail -1 | sed "s/^/Tarkov map: /"
+python3 make_v26_checks.py && ./screens v26_checks.txt chk | tail -1 | sed "s/^/Tasks: /"
 gcc -m32 -fshort-wchar -DNL_MOCK -I. -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
     -fno-omit-frame-pointer -Wall -Wno-unused-parameter -Wno-unused-function -o fuzz fuzz.c mockwin.c
 mkdir -p fuzzfs

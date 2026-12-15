@@ -848,7 +848,7 @@ def section(master, title, subtitle=''):
 
 # 2.4: the colours of the screens on the Navigon (the menu's tiles)
 MODE_COLOURS = {1: '#E06C9F', 2: '#7C86F5', 3: '#4CC47D', 4: '#F07A5A', 5: '#6FD3C8', 6: '#F0B86A', 7: '#C9CDD3',
-                8: '#7FA8F0', 9: '#A47BE0', 10: '#5B8FEA', 11: '#F0474F'}
+                8: '#7FA8F0', 9: '#A47BE0', 10: '#5B8FEA', 11: '#F0474F', 12: '#E0A458'}
 MODE_SHORT = {4: 'Focus'}           # as the Navigon writes them on its tiles
 
 

@@ -25,6 +25,7 @@ Turns the Navigon 40 Premium into a small touch display for the PC:
   - Lyrics: tap the cover on the music screen for the words of the song
   - Tarkov map: your place in a raid of Escape from Tarkov, with a route
     through your quests to the extract (Game screen > MAP)
+  - Tasks: the apps open on the PC; end the one that is stuck
 
 The two talk over the normal USB cable, as before. While NaviLink is on
 the Navigon's screen, the Navigon is a serial port for the PC instead of
@@ -488,6 +489,26 @@ or stops the stream (hold the tile: a tap alone does nothing), mutes the
 mic and switches between up to six scenes. In OBS: Tools > WebSocket
 Server Settings > Enable WebSocket server; Show Connect Info gives the
 password, which goes into NaviLink's Settings > OBS.
+
+
+Tasks
+-----
+
+The Tasks screen (menu, page 2) lists the apps open on the PC that have
+a window, as Task Manager's "Apps" does: the one in front first (a blue
+dot), then by name, with the memory each uses. Those Windows says are not
+responding have a red "Stuck". Tap one to see its memory and CPU, then:
+
+  - Minimise: puts it away, to get to the desktop behind it.
+  - End task (hold it a moment; a tap alone only says "Hold"): NaviLink
+    asks the app to close, as its X would. If it is still there after 3
+    seconds, NaviLink ends it, as Task Manager's End task does. Work not
+    saved in it is lost.
+
+NaviLink does not run as administrator, and need not. Apps that do, and
+some games whose anti-cheat protects them, cannot be ended by it: they
+are grey, marked "Needs administrator", and End task does nothing. The
+list leaves out Windows itself (Explorer, the Start menu) and NaviLink.
 
 
 Tarkov map

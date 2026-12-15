@@ -4,6 +4,20 @@ NaviLink - what is new in each version
 Newest first.
 
 
+What is new in 2.6
+------------------
+
+  - Tasks: a new screen (in the menu, page 2) with the apps open on the
+    PC: the one in front first, how much memory each uses, and a red
+    "Stuck" on those Windows says are not responding. Tap one: Minimise,
+    or hold End task. NaviLink first asks the app to close; if it is
+    still there after 3 seconds, it ends it. For a game frozen in front
+    of everything, when Alt+Tab and Alt+F4 no longer help. NaviLink does
+    not run as administrator, so apps that do (and some games protected
+    by their anti-cheat) are marked "Needs administrator" and cannot be
+    ended from the Navigon. README.txt, part "Tasks", says more.
+
+
 What is new in 2.5
 ------------------
 

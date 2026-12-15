@@ -1,0 +1,61 @@
+# 2.6: Tasks (made by make_v26_checks.py)
+#connected 1
+#tick 100
+#view 12
+#tick 100
+#screen 12
+#shot chk/tasks_none.ppm
+K 7||4120:fh:6120:2:Grand Theft Auto V|3310:-:512:1:Discord|7712:x:11240:18:Escape from Tarkov|8008:-:24:0:Notepad|6400:-:296:1:Spotify|5550:-:402:0:Steam|2004:-:1834:4:Vivaldi
+#tick 100
+#shot chk/tasks_list.ppm
+# the stuck one chosen; a tap on End task is not enough, a hold is
+#down 150 76
+#up 150 76
+#tick 100
+#shot chk/tasks_chosen.ppm
+#down 380 230
+#up 380 230
+#tick 100
+#tx
+#shot chk/tasks_hold.ppm
+#down 380 230
+#tick 900
+#up 380 230
+#expect C ts 1 4120
+#tx
+K 6|Grand Theft Auto V ended|3310:-:512:1:Discord|7712:x:11240:18:Escape from Tarkov|8008:-:24:0:Notepad|6400:-:296:1:Spotify|5550:-:402:0:Steam|2004:-:1834:4:Vivaldi
+#tick 100
+#shot chk/tasks_ended.ppm
+# Tarkov, which NaviLink may not end: minimised instead
+#down 150 110
+#up 150 110
+#tick 100
+#shot chk/tasks_admin.ppm
+#down 380 230
+#tick 900
+#up 380 230
+#tx
+# (nothing sent: NaviLink may not end it)
+#down 380 188
+#up 380 188
+#expect C ts 2 7712
+#tx
+# more apps than a page
+K 12||4120:fh:6120:2:Grand Theft Auto V|3310:-:512:1:Discord|3311:-:512:1:Discord 2|7712:x:11240:18:Escape from Tarkov|7713:x:11240:18:Escape from Tarkov 2|4121:-:6120:2:Grand Theft Auto V 2|8008:-:24:0:Notepad|8009:-:24:0:Notepad 2|6400:-:296:1:Spotify|6401:-:296:1:Spotify 2|5550:-:402:0:Steam|5551:-:402:0:Steam 2
+#tick 100
+#down 399 40
+#up 399 40
+#tick 100
+#shot chk/tasks_page2.ppm
+# the menu: Tasks on its second page; the menu's settings: twelve tiles
+#menu
+#tick 100
+#menupage 1
+#shot chk/menu_tasks.ppm
+#down 416 60
+#up 416 60
+#tick 100
+#viewis 12
+#view 21
+#tick 100
+#shot chk/setup12.ppm

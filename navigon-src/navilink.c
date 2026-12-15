@@ -49,7 +49,7 @@
 
 #include <stdarg.h>
 
-#define NL_VERSION   "2.5"
+#define NL_VERSION   "2.6"
 #define NL_VERSION_W L"2.4"
 
 #define NL_SERIAL_CLIENT L"USBSER_Class"
@@ -932,7 +932,8 @@ static int      g_textId, g_coverId;    /* numbers of the text and the cover on 
 
 /* the modes (1.3): what the menu offers */
 enum { V_MENU = 0, V_MUSIC = 1, V_DISCORD = 2, V_MIXER = 3, V_FOCUS = 4, V_CLOCK = 5, V_BUTTONS = 6, V_POWER = 7,
-       V_HUB = 8, V_GAME = 9, V_MSGS = 10, V_OBS = 11, V_COUNT = 12 };  /* 2.3: game mode, Discord messages; 2.4: OBS */
+       V_HUB = 8, V_GAME = 9, V_MSGS = 10, V_OBS = 11, V_TASKS = 12, V_COUNT = 13 };  /* 2.3: game mode, Discord
+                                                                                     * messages; 2.4: OBS; 2.6: Tasks */
 #define MENU_TILES 9         /* the eight modes and Close (2.0: the PC hub); pictures in np_menu_icon/word */
 #define MENU_CLOSE 8         /* ... Close is the last of them */
 /* 2.1: the menu shows 8 modes a page (4 x 2), with a bar below: Close, and when there is more
@@ -956,15 +957,15 @@ static DWORD    g_lkFrame;      /* when the last picture of an animation was dra
 static int      g_view = V_MUSIC;       /* the mode chosen last */
 static int      g_menuOpen;             /* the menu is on the screen */
 static int      g_menuList[MENU_MAX] = { V_MUSIC, V_DISCORD, V_MSGS, V_MIXER, V_FOCUS, V_CLOCK, V_BUTTONS, V_POWER,
-                                         V_HUB, V_GAME, V_OBS };
-static int      g_menuN = 11;           /* modes in the menu, in this order */
+                                         V_HUB, V_GAME, V_OBS, V_TASKS };
+static int      g_menuN = 12;           /* modes in the menu, in this order */
 static int      g_menuPage;             /* the page shown */
 /* 2.2: the menu as set: every mode in its order, and those hidden (bit 1 << view) */
-#define MENU_MODES 11
+#define MENU_MODES 12
 static const int g_menuFirst[MENU_MODES] = { V_MUSIC, V_DISCORD, V_MSGS, V_MIXER, V_FOCUS, V_CLOCK, V_BUTTONS,
-                                             V_POWER, V_HUB, V_GAME, V_OBS };
+                                             V_POWER, V_HUB, V_GAME, V_OBS, V_TASKS };
 static int      g_menuOrder[MENU_MODES] = { V_MUSIC, V_DISCORD, V_MSGS, V_MIXER, V_FOCUS, V_CLOCK, V_BUTTONS,
-                                            V_POWER, V_HUB, V_GAME, V_OBS };
+                                            V_POWER, V_HUB, V_GAME, V_OBS, V_TASKS };
 static unsigned g_menuHidden;
 static int      g_setupOpen;            /* the settings screen is shown */
 static int      g_grOpen;               /* 2.4: the PC screen shows its graph */
@@ -1043,6 +1044,11 @@ enum { BTN_PREV, BTN_PLAY, BTN_NEXT, BTN_VDN, BTN_MUTE, BTN_VUP, BTN_COUNT };
 #define PRESS_TMPBACK 337       /* ... back from it to the map */
 #define PRESS_TMMAPS  338       /* ... the list of maps (when the game's log gives the wrong one) */
 #define PRESS_TMPICK  340       /* ... + i: the shortest way (0) or the i-th extract */
+#define PRESS_TSROW   360       /* 2.6, Tasks: + i, an app of the list */
+#define PRESS_TSPREV  366       /* ... the page before */
+#define PRESS_TSNEXT  367       /* ... the next page */
+#define PRESS_TSMIN   368       /* ... minimise the app chosen */
+#define PRESS_TSEND   369       /* ... end it (held) */
 
 static const char *const g_btnCmd[BTN_COUNT] = {
     "K prev\n", "K play\n", "K next\n", "K vdn\n", "K mute\n", "K vup\n"
@@ -1901,7 +1907,7 @@ static void on_line(const char *s, int n)
             }
             if (s[0] == 'D' || s[0] == 'X' || s[0] == 'W' || s[0] == 'T' || s[0] == 'B' || s[0] == 'P' ||
                 s[0] == 'G' || s[0] == 'N' || s[0] == 'L' || s[0] == 'E' || s[0] == 'O' || s[0] == 'V' || s[0] == 'Y' ||
-                s[0] == 'U' || s[0] == 'J' || s[0] == 'Z' || s[0] == 'F') {
+                s[0] == 'U' || s[0] == 'J' || s[0] == 'Z' || s[0] == 'F' || s[0] == 'K') {
                 md_on_line(s[0], s + 2, s + n);
                 return;
             }
@@ -5112,7 +5118,7 @@ static void send_hello(void)
         }
         n = a_cat(b, n, (int)sizeof(b), " m=");
         n = a_cat_uint(b, n, (int)sizeof(b), (DWORD)g_tmId);
-        n = a_cat(b, n, (int)sizeof(b), " hb=1 mn=1 gm=1 ob=1 gr=1 tk=1");  /* 2.0: PC hub; 2.2: "L" (menu); 2.3: game, messages; 2.4: OBS; 2.5: Tarkov map */
+        n = a_cat(b, n, (int)sizeof(b), " hb=1 mn=1 gm=1 ob=1 gr=1 tk=1 ts=1");  /* 2.0: PC hub; 2.2: "L" (menu); 2.3: game, messages; 2.4: OBS; 2.5: Tarkov map; 2.6: Tasks */
     } else {
         n = a_cat(b, n, (int)sizeof(b), " np=0");
     }
@@ -5788,12 +5794,21 @@ static int ly_on_line(const char *p, const char *end);     /* ... the lyrics */
 static int tm_on_line(const char *p, const char *end);     /* 2.5: the Tarkov map */
 static int tm_on_extracts(const char *p, const char *end); /* ... its extracts */
 static int tm_on_maps(const char *p, const char *end);     /* ... the maps */
+static int ts_on_line(const char *p, const char *end);     /* 2.6: the apps on the PC */
 
 static void md_on_line(char kind, const char *p, const char *end)
 {
     const char *t;
     int v[26], n, k = 0, i;
 
+    if (kind == 'K') {                  /* 2.6: the apps on the PC */
+        if (!ts_on_line(p, end)) {
+            g_rxBad++;
+            return;
+        }
+        rx_good();
+        return;
+    }
     if (kind == 'J' || kind == 'Z' || kind == 'F') {   /* 2.5: the Tarkov map, its extracts, the maps */
         if (!(kind == 'J' ? tm_on_line(p, end) : kind == 'Z' ? tm_on_extracts(p, end) : tm_on_maps(p, end))) {
             g_rxBad++;
@@ -6264,7 +6279,7 @@ static void md_draw_menu(void)
         if (view == g_view && g_pressed != PRESS_TILE + i)
             fb_round(x0 + 16, y1 - 6, x1 - 16, y1 - 3, 1, NPC_BLUE);
         if ((view == V_MUSIC || view == V_DISCORD || view == V_MIXER || view == V_BUTTONS || view == V_POWER ||
-             view == V_HUB) && !g_connected) {
+             view == V_HUB || view == V_TASKS) && !g_connected) {
             fg = NPC_DIM;
             note = 0;           /* PC not connected */
         }
@@ -6345,10 +6360,11 @@ static int md_menu_hit(int x, int y)
 
 #define ST_TILE_W 66
 #define ST_TILE_H 70
-static int st_x(int i) { return 24 + (i % 6) * 72; }       /* 2.4: eleven modes, 6 x 2 */
+static int st_x(int i) { return 24 + (i % 6) * 72; }       /* 2.4: eleven modes, 6 x 2; 2.6: twelve */
 static int st_y(int i) { return 62 + (i / 6) * 78; }
 static const WCHAR *const g_modeName[V_COUNT] = { L"Menu", L"Music", L"Discord", L"Mixer", L"Focus", L"Clock",
-                                                  L"Buttons", L"Power", L"PC", L"Game", L"Messages", L"OBS" };
+                                                  L"Buttons", L"Power", L"PC", L"Game", L"Messages", L"OBS",
+                                                  L"Tasks" };
 #define ST_BTN_Y0 222
 #define ST_BTN_Y1 256
 static const int g_stBtnX[5] = { 24, 130, 236, 350, 456 };  /* the four buttons: x0 of each, and the end */
@@ -8988,6 +9004,291 @@ static void tm_up(int was)
     md_dirty();
 }
 
+/* ---- 2.6: Tasks: the apps open on the PC, to end the one that is stuck ------------------------ */
+
+/*
+ * "K n|message|pid:flags:MB:cpu:name|..." from the PC (only while this screen is shown): the apps with
+ * windows, the one in front first; flags f in front, h not responding, x NaviLink may not end it (it runs
+ * as administrator, or its anti-cheat protects it). "C ts 1 pid" ends one (held for a moment), "C ts 2
+ * pid" minimises it.
+ */
+#define TS_MAX      12
+#define TS_ROWS     6
+#define TS_HOLD_MS  800
+#define NPC_TSHUNG  NPC(0x4A, 0x1A, 0x1E)
+static int   g_tsN = -1, g_tsPid[TS_MAX], g_tsMb[TS_MAX], g_tsCpu[TS_MAX], g_tsPage, g_tsSel;
+static char  g_tsFlags[TS_MAX][4];
+static WCHAR g_tsName[TS_MAX][26], g_tsMsg[64];
+static DWORD g_tsMsgAt, g_tsHintAt;
+
+/* a number of up to 9 digits (process ids and MB go past parse_num's four) */
+static int ts_num(const char *s, int len, int *out)
+{
+    int v = 0, i;
+    if (len < 1 || len > 9)
+        return 0;
+    for (i = 0; i < len; i++) {
+        if (s[i] < '0' || s[i] > '9')
+            return 0;
+        v = v * 10 + (s[i] - '0');
+    }
+    *out = v;
+    return 1;
+}
+
+static int ts_flag(int i, char f)
+{
+    return strchr(g_tsFlags[i], f) != NULL;
+}
+
+static int ts_on_line(const char *p, const char *end)
+{
+    const char *bar = p, *a, *b;
+    int n = 0, k = 0, i, d = 0;
+    char tmp[70];
+    WCHAR was[64];
+    while (bar < end && *bar != '|')
+        bar++;
+    for (a = p; a < bar && *a == ' '; a++)
+        ;
+    for (; a < bar && *a >= '0' && *a <= '9' && d < 3; a++, d++)
+        n = n * 10 + (*a - '0');
+    if (!d || n > TS_MAX || bar >= end)
+        return 0;
+    /* the message */
+    a = bar + 1;
+    for (b = a; b < end && *b != '|'; b++)
+        ;
+    i = (int)(b - a) < (int)sizeof(tmp) - 1 ? (int)(b - a) : (int)sizeof(tmp) - 1;
+    memcpy(tmp, a, (size_t)i);
+    tmp[i] = 0;
+    nl_wcpy(was, g_tsMsg, 64);
+    hb_wascii(g_tsMsg, tmp, 63);
+    for (i = 0; was[i] && was[i] == g_tsMsg[i]; i++)
+        ;
+    if (was[i] != g_tsMsg[i] && g_tsMsg[0])
+        g_tsMsgAt = GetTickCount();     /* a new message: shown for 10 s */
+    /* the apps */
+    while (k < n && b < end) {
+        int v[3], f = 0, j;
+        const char *c;
+        a = b + 1;
+        for (b = a; b < end && *b != '|'; b++)
+            ;
+        /* pid:flags:MB:cpu:name */
+        c = a;
+        for (j = 0; j < 4; j++) {
+            const char *e = c;
+            while (e < b && *e != ':')
+                e++;
+            if (e >= b)
+                return 0;
+            if (j == 1) {
+                int m = (int)(e - c) < 3 ? (int)(e - c) : 3;
+                memcpy(g_tsFlags[k], c, (size_t)m);
+                g_tsFlags[k][m] = 0;
+            } else if (!ts_num(c, (int)(e - c), &v[f++])) {
+                return 0;
+            }
+            c = e + 1;
+        }
+        g_tsPid[k] = v[0];
+        g_tsMb[k] = v[1];
+        g_tsCpu[k] = v[2];
+        i = (int)(b - c) < (int)sizeof(tmp) - 1 ? (int)(b - c) : (int)sizeof(tmp) - 1;
+        memcpy(tmp, c, (size_t)i);
+        tmp[i] = 0;
+        hb_wascii(g_tsName[k], tmp, 25);
+        k++;
+    }
+    if (k != n)
+        return 0;
+    /* the app chosen stays chosen (by its pid); gone: none */
+    if (g_tsSel) {
+        for (i = 0; i < k && g_tsPid[i] != g_tsSel; i++)
+            ;
+        if (i == k)
+            g_tsSel = 0;
+    }
+    g_tsN = k;
+    if (g_tsPage * TS_ROWS >= g_tsN)
+        g_tsPage = 0;
+    if (md_screen() == V_TASKS)
+        md_dirty();
+    return 1;
+}
+
+/* 512 MB, 6.1 GB */
+static void ts_mem(WCHAR *w, int mb)
+{
+    WCHAR v[12];
+    w[0] = 0;
+    if (mb < 0)
+        return;
+    if (mb < 1024) {
+        hb_wint(v, mb);
+        hb_wcat(w, v);
+        hb_wcat(w, L" MB");
+    } else {
+        hb_wint(v, mb / 1024);
+        hb_wcat(w, v);
+        hb_wcat(w, L".");
+        hb_wint(v, (mb % 1024) * 10 / 1024);
+        hb_wcat(w, v);
+        hb_wcat(w, L" GB");
+    }
+}
+
+static int ts_selected(void)
+{
+    int i;
+    for (i = 0; i < g_tsN; i++)
+        if (g_tsPid[i] == g_tsSel)
+            return i;
+    return -1;
+}
+
+static void md_draw_tasks(void)
+{
+    int i, pages = g_tsN > 0 ? (g_tsN + TS_ROWS - 1) / TS_ROWS : 1, sel = ts_selected();
+    WCHAR w[80], v[16];
+    DWORD now = GetTickCount();
+    md_card();
+    lk_text(24, 24, np_fh, L"Tasks", NPC_WHITE);
+    w[0] = 0;
+    if (g_tsMsg[0] && now - g_tsMsgAt < 10000u)
+        nl_wcpy(w, g_tsMsg, 80);
+    else if (g_tsN > 0)
+        nl_wcpy(w, L"Tap an app to end or minimise it", 80);
+    hb_fit(w, np_fs, (pages > 1 ? 292 : 404) - 112);
+    lk_text(112, 32, np_fs, w, g_tsMsg[0] && now - g_tsMsgAt < 10000u ? NPC_WHITE : NPC_GREY);
+    md_menu_button();
+    if (!g_connected || g_tsN < 0) {
+        lk_text_c(240, 126, np_fm, !g_connected ? L"PC not connected" : L"Needs NaviLink PC 2.6", NPC_GREY);
+        return;
+    }
+    if (g_tsN == 0) {
+        lk_text_c(240, 126, np_fm, L"No apps with a window", NPC_GREY);
+        return;
+    }
+    /* the list: six a page */
+    for (i = 0; i < TS_ROWS; i++) {
+        int k = g_tsPage * TS_ROWS + i, y0 = 62 + i * 33, hung;
+        WORD bg;
+        if (k >= g_tsN)
+            break;
+        hung = ts_flag(k, 'h');
+        bg = g_pressed == PRESS_TSROW + i ? NPC_PRESS : g_tsPid[k] == g_tsSel ? NPC_SEL : hung ? NPC_TSHUNG :
+             NPC_HBTILE;
+        fb_round(16, y0, 292, y0 + 30, 9, bg);
+        if (g_tsPid[k] == g_tsSel)
+            fb_round(16, y0 + 6, 19, y0 + 24, 1, NPC_BLUE);
+        if (ts_flag(k, 'f'))
+            fb_round(26, y0 + 12, 32, y0 + 18, 3, NPC_BLUE);       /* in front */
+        nl_wcpy(w, g_tsName[k], 80);
+        hb_fit(w, np_fb, 176);
+        lk_text(38, y0 + 6, np_fb, w, ts_flag(k, 'x') ? NPC_GREY : NPC_WHITE);
+        if (hung) {
+            fb_round(222, y0 + 7, 286, y0 + 23, 8, NPC_RED);
+            lk_text_c(254, y0 + 7, np_fs, L"Stuck", NPC_WHITE);
+        } else {
+            ts_mem(w, g_tsMb[k]);
+            hb_text_r(284, y0 + 8, np_fs, w, NPC_GREY);
+        }
+    }
+    if (pages > 1) {
+        fb_round(300, 24, 340, 54, 8, g_pressed == PRESS_TSPREV ? NPC_PRESS : NPC_BUTTON);
+        lk_text_c(320, 30, np_fb, L"\x2190", g_tsPage > 0 ? NPC_WHITE : NPC_DIM);
+        hb_wint(w, g_tsPage + 1);
+        hb_wcat(w, L"/");
+        hb_wint(v, pages);
+        hb_wcat(w, v);
+        lk_text_c(362, 32, np_fs, w, NPC_GREY);
+        fb_round(384, 24, 414, 54, 8, g_pressed == PRESS_TSNEXT ? NPC_PRESS : NPC_BUTTON);
+        lk_text_c(399, 30, np_fb, L"\x2192", g_tsPage < pages - 1 ? NPC_WHITE : NPC_DIM);
+    }
+    /* beside it: the app chosen */
+    fb_round(300, 62, 464, 256, 12, NPC_HBTILE);
+    if (sel < 0) {
+        lk_text(312, 74, np_fs, L"Tap an app in the list.", NPC_GREY);
+        lk_text(312, 94, np_fs, L"Stuck: Windows says it", NPC_GREY);
+        lk_text(312, 110, np_fs, L"is not responding.", NPC_GREY);
+        return;
+    }
+    nl_wcpy(w, g_tsName[sel], 80);
+    hb_fit(w, np_fb, 140);
+    lk_text(312, 72, np_fb, w, NPC_WHITE);
+    lk_text(312, 96, np_fs, ts_flag(sel, 'h') ? L"Not responding" : L"Running",
+            ts_flag(sel, 'h') ? NPC_HOT : NPC_GREEN);
+    nl_wcpy(w, L"Memory ", 80);
+    ts_mem(v, g_tsMb[sel]);
+    hb_wcat(w, v[0] ? v : L"?");
+    lk_text(312, 114, np_fs, w, NPC_GREY);
+    nl_wcpy(w, L"CPU ", 80);
+    hb_wint(v, g_tsCpu[sel]);
+    hb_wcat(w, v);
+    hb_wcat(w, L"%");
+    lk_text(312, 132, np_fs, w, NPC_GREY);
+    if (ts_flag(sel, 'x')) {
+        lk_text(312, 150, np_fs, L"Needs administrator", NPC_DIM);
+    } else if (now - g_tsHintAt < 2500u) {
+        lk_text(312, 150, np_fs, L"Hold to end it", NPC_WHITE);
+    }
+    fb_round(308, 172, 456, 204, 10, g_pressed == PRESS_TSMIN ? NPC_PRESS : NPC_SEL);
+    lk_text_c(382, 179, np_fb, L"Minimise", NPC_WHITE);
+    fb_round(308, 212, 456, 250, 10, ts_flag(sel, 'x') ? NPC_BUTTON : g_pressed == PRESS_TSEND ? NPC_RED : NPC_REDBTN);
+    lk_text_c(382, 222, np_fb, L"End task", ts_flag(sel, 'x') ? NPC_DIM : NPC_WHITE);
+}
+
+static int ts_hit(int x, int y)
+{
+    int i, sel = ts_selected();
+    if (y < 58) {
+        if (x >= 296 && x < 344)
+            return PRESS_TSPREV;
+        if (x >= 380 && x < 404)
+            return PRESS_TSNEXT;
+        return PRESS_NONE;
+    }
+    if (x < 296) {
+        for (i = 0; i < TS_ROWS; i++) {
+            int y0 = 62 + i * 33;
+            if (g_tsPage * TS_ROWS + i < g_tsN && y >= y0 - 1 && y < y0 + 32)
+                return PRESS_TSROW + i;
+        }
+        return PRESS_NONE;
+    }
+    if (sel >= 0 && y >= 168 && y < 206)
+        return PRESS_TSMIN;
+    if (sel >= 0 && y >= 208)
+        return PRESS_TSEND;
+    return PRESS_NONE;
+}
+
+static void ts_up(int was)
+{
+    int sel = ts_selected(), pages = g_tsN > 0 ? (g_tsN + TS_ROWS - 1) / TS_ROWS : 1;
+    if (was >= PRESS_TSROW && was < PRESS_TSROW + TS_ROWS) {
+        int k = g_tsPage * TS_ROWS + (was - PRESS_TSROW);
+        if (k < g_tsN)
+            g_tsSel = g_tsPid[k] == g_tsSel ? 0 : g_tsPid[k];
+    } else if (was == PRESS_TSPREV && g_tsPage > 0) {
+        g_tsPage--;
+    } else if (was == PRESS_TSNEXT && g_tsPage < pages - 1) {
+        g_tsPage++;
+    } else if (was == PRESS_TSMIN && sel >= 0) {
+        send_cmd2("C ts", 2, g_tsPid[sel], 0, 2);
+    } else if (was == PRESS_TSEND && sel >= 0 && !ts_flag(sel, 'x')) {
+        if ((int)(GetTickCount() - g_pressTick) < TS_HOLD_MS) {
+            g_tsHintAt = GetTickCount();        /* ending needs a hold */
+        } else {
+            send_cmd2("C ts", 1, g_tsPid[sel], 0, 2);
+            g_keysSent++;
+        }
+    }
+    md_dirty();
+}
+
 static void md_compose(int screen)
 {
     g_mdDirty = 0;
@@ -9028,6 +9329,9 @@ static void md_compose(int screen)
         break;
     case V_OBS:
         md_draw_obs();
+        break;
+    case V_TASKS:
+        md_draw_tasks();
         break;
     case V_GRAPH:
         md_draw_graph();
@@ -9075,6 +9379,8 @@ static int md_hit(int screen, int x, int y)
         return ms_hit(x, y);
     if (screen == V_OBS)
         return ob_hit(x, y);
+    if (screen == V_TASKS)
+        return ts_hit(x, y);
     if (screen == V_GRAPH)
         return gr_hit(x, y);
     switch (screen) {
@@ -9244,6 +9550,8 @@ static void md_up(HWND hwnd, int was, int inside)
         g_setupSel = -1;
     } else if ((was >= PRESS_SLEFT && was <= PRESS_SDONE) || (was >= PRESS_STILE && was < PRESS_STILE + MENU_MODES)) {
         st_up(was);
+    } else if (was >= PRESS_TSROW && was <= PRESS_TSEND) {
+        ts_up(was);
     } else if (was >= PRESS_OB && was < PRESS_OBSCENE + OB_SCENES) {
         ob_up(was);
     } else if (was == PRESS_HBGRAPH || was == PRESS_HBGRAPH + 1) {

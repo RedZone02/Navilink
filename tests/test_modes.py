@@ -2316,5 +2316,105 @@ class TarkovTest(unittest.TestCase):
         tk.stop()
 
 
+class TasksTest(unittest.TestCase):
+    def make(self, wait=0.0):
+        out = Out()
+        return out, n.Tasks(out, n.DemoApps(), clock=lambda: 1000.0, wait=wait)
+
+    def test_line(self):
+        out, tasks = self.make()
+        line = tasks.lines(1000.0)['K']
+        self.assertTrue(line.startswith('K 7||4120:fh:6120:2:Grand Theft Auto V|3310:-:512:1:Discord|'), line)
+        self.assertIn('|7712:x:11240:18:Escape from Tarkov|', line)
+        names = [p.split(':', 4)[4] for p in line.split('|')[2:]]
+        self.assertEqual(names[1:], sorted(names[1:], key=str.lower))     # the one in front, then by name
+        # many apps, long and odd names: at most twelve, ascii, and a line the Navigon takes
+        apps = [dict(pid=100000 + i, name='\u00c9l\u00e8ve | app: ' + 'x' * 60, front=False, hung=False, can_end=True,
+                     mb=123456, cpu=7) for i in range(30)]
+        line = n.tasks_line(apps, 'm\u00e9|ssage')
+        self.assertTrue(line.startswith('K 12|m'))
+        self.assertLess(len(line), 600)
+        self.assertEqual(len(line.split('|')), 2 + 12)
+        line.encode('ascii')
+        for part in line.split('|')[2:]:
+            pid, flags, mb, cpu, name = part.split(':', 4)
+            self.assertNotIn(':', name)
+            self.assertLessEqual(len(name), 24)
+        self.assertEqual(n.tasks_line([], ''), 'K 0||')
+
+    def test_end_closes_by_itself(self):
+        out, tasks = self.make()
+        tasks.lines(1000.0)
+        tasks.command(1, 3310)
+        self.assertTrue(wait_until(lambda: tasks.message == 'Discord closed'))
+        self.assertEqual(tasks.backend.done, [('close', 3310)])
+        self.assertNotIn('3310:', tasks.lines(1001.0)['K'])
+
+    def test_end_by_force(self):
+        out, tasks = self.make()
+        tasks.backend.closes = False                # stuck: it does not close when asked
+        tasks.lines(1000.0)
+        tasks.command(1, 4120)
+        self.assertTrue(wait_until(lambda: tasks.message == 'Grand Theft Auto V ended'))
+        self.assertEqual(tasks.backend.done, [('close', 4120), ('end', 4120)])
+        self.assertIn('Grand Theft Auto V ended', out.text())
+
+    def test_end_refused(self):
+        out, tasks = self.make()
+        tasks.backend.closes = False
+        tasks.lines(1000.0)
+        tasks.command(1, 7712)
+        self.assertTrue(wait_until(lambda: 'refused' in tasks.message))
+        self.assertIn('7712:x:', tasks.lines(1001.0)['K'])
+        self.assertTrue(tasks.lines(1001.0)['K'].startswith('K 7|Escape from Tarkov: Windows refused'))
+
+    def test_minimise_and_nonsense(self):
+        out, tasks = self.make()
+        tasks.lines(1000.0)
+        tasks.command(2, 5550)
+        self.assertEqual(tasks.message, 'Steam minimised')
+        tasks.command(2, 99999)
+        self.assertEqual(tasks.message, 'pid 99999 has no window to minimise')
+        tasks.command(1, 4)                         # the system: never
+        tasks.command(1, 0)
+        tasks.command(3, 5550)
+        self.assertEqual(tasks.backend.done, [('min', 5550), ('min', 99999)])
+
+    def test_link(self):
+        out, tasks = self.make()
+        panels = n.Panels(out, None, None, None, None, plain=True)
+        panels.add_tasks(tasks)
+        panels.update()
+        self.assertNotIn('K', panels.lines)                      # only while the screen is shown
+        media = n.Media(out, n.NoMusic(), plain_text=True, plain_pictures=True)
+        media.update()
+        hello = ('H NaviLink 2.6 np=1 cv=132 tw=240 th=70 ti=0 ci=0 md=12 ' +
+                 ' '.join('p%d=0' % i for i in range(1, 11)) + ' ' + ' '.join('a%d=0' % i for i in range(12)) +
+                 ' m=0 hb=1 mn=1 gm=1 ob=1 gr=1 tk=1')
+        for extra, want in (('', False), (' ts=1', True)):
+            port = Port()
+            link = n.Link(out, port, 'COMX', Collector(), Keys(), media=media, panels=panels)
+            link.handle(hello + extra, 100.0)
+            link.handle('M 12', 100.0)
+            for i in range(20):
+                panels.update()
+                link.step(FakeSerial, 100.0 + i * 0.1)
+                if link.sender.busy:
+                    link.handle('A %d %d 2' % (link.sender.job['id'], link.sender.job['count']), 100.0 + i * 0.1)
+            sent = port.data.decode()
+            self.assertEqual('\nK 7||4120:fh:' in '\n' + sent, want, sent[-300:])
+        link.handle('M 1', 103.0)                                # another screen: no more K lines
+        panels.update()
+        port.data = b''
+        for i in range(30):
+            link.step(FakeSerial, 103.0 + i * 0.1)
+        self.assertNotIn('\nK ', '\n' + port.data.decode())
+        link.handle('C ts 2 5550', 106.0)
+        self.assertEqual(tasks.message, 'Steam minimised')
+        link.handle('C ts 1 x', 106.0)                           # nonsense: nothing
+        link.handle('C ts', 106.0)
+        self.assertEqual(tasks.backend.done, [('min', 5550)])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

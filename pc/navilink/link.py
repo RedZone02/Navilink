@@ -248,7 +248,7 @@ class Link(object):
 
     REFRESH = {'D': 5.0, 'X': 2.0, 'W': 60.0, 'B': 5.0, 'P': 10.0, 'G': 1.0, 'N': 30.0,
                'O': 20.0, 'E0': 30.0, 'E1': 30.0, 'E2': 30.0, 'E3': 30.0, 'V': 5.0, 'Y': 10.0, 'U': 5.0,
-               'J': 10.0, 'Z': 20.0, 'F': 30.0}   # sent again this often
+               'J': 10.0, 'Z': 20.0, 'F': 30.0, 'K': 2.0}   # sent again this often
     GAME_KINDS = ('O', 'E0', 'E1', 'E2', 'E3')   # only for a Navigon with game mode and messages (2.3)
     NEW_KINDS = ('B', 'P', 'p5', 'p6')      # only for a Navigon with the Buttons and Power modes (1.5)
     MSG_PICTURES = ('p7', 'p8')             # only for a Navigon that shows messages as pictures (2.3.1)
@@ -259,6 +259,7 @@ class Link(object):
     LYRICS_SCREEN = 23                      # ... "U" only while it shows the lyrics
     LYRICS_PICTURES = ('p9',)               # ... and their picture only to a Navigon that has them
     MAP_SCREEN = 24                         # 2.5: the Tarkov map's pictures only while the Navigon shows it
+    TASKS_SCREEN = 12                       # 2.6: the apps only while the Navigon shows them
     MAP_PICTURES = ('m', 'p10')
 
     def __init__(self, out, ser, port_name, collector, keys, max_seconds=None, watch=None, media=None, panels=None):
@@ -274,6 +275,7 @@ class Link(object):
         self.obs_ok = False             # ... and OBS (2.4)
         self.lyrics_ok = False          # ... and the lyrics (2.4)
         self.map_ok = False             # ... and the Tarkov map (2.5)
+        self.tasks_ok = False           # ... and Tasks (2.6)
         self.menu = None                # (order, hidden) as the Navigon has it
         self.mode_sent = {}             # line kind -> (text, when)
         self.screen = None
@@ -335,6 +337,7 @@ class Link(object):
         self.obs_ok = modes and info.get('ob') == 1
         self.lyrics_ok = modes and 'p9' in info
         self.map_ok = modes and info.get('tk') == 1 and 'p10' in info
+        self.tasks_ok = modes and info.get('ts') == 1
         self.msgpic_ok = modes and 'p7' in info
         self.msgface_ok = modes and 'a8' in info
         if modes:
@@ -351,7 +354,8 @@ class Link(object):
                 self.out.event('  no cover and text. Copy the new ManualReader.exe to the Navigon for those.')
 
     SCREENS = {0: 'menu', 1: 'music', 2: 'Discord', 3: 'mixer', 4: 'focus timer', 5: 'clock', 6: 'buttons',
-               7: 'power buttons', 8: 'PC hub', 9: 'game', 10: 'messages', 11: 'OBS', 22: 'PC graph', 23: 'lyrics',
+               7: 'power buttons', 8: 'PC hub', 9: 'game', 10: 'messages', 11: 'OBS', 12: 'tasks', 22: 'PC graph',
+               23: 'lyrics',
                24: 'Tarkov map'}
 
     def set_screen(self, number):
@@ -359,10 +363,10 @@ class Link(object):
             return
         self.screen = number
         self.out.note('modes: the Navigon shows the %s' % self.SCREENS.get(number, 'screen %s' % number))
-        if number in (8, 9, 23, 24):
+        if number in (8, 9, 12, 23, 24):
             # 2.4: what that screen shows is sent at once, not at its next turn (the names of the PC's
             # parts are sent only every 30 s; the lyrics' line every 5)
-            for kind in ('N', 'U', 'J', 'Z', 'F'):
+            for kind in ('N', 'U', 'J', 'Z', 'F', 'K'):
                 self.mode_sent.pop(kind, None)
         if self.panels is not None:
             self.panels.screen(number)
@@ -412,6 +416,9 @@ class Link(object):
                 and getattr(self.panels, 'tarkov', None) is not None:
             self.panels.tarkov.command(int(words[1]), int(words[2]) if len(words) == 3 else None)
             self.panels.changed.set()
+        elif words[0] == 'ts' and len(words) == 3 and all(w.isdigit() and len(w) <= 7 for w in words[1:]) \
+                and getattr(self.panels, 'tasks', None) is not None:
+            self.panels.tasks.command(int(words[1]), int(words[2]))
         elif words[0] == 'ao' and len(words) == 2 and self.panels.mixer is not None:
             self.keys.count += 1
             self.panels.mixer.command(['ao', words[1]])
@@ -558,6 +565,8 @@ class Link(object):
                 if kind == 'J' and not self.map_ok:
                     continue
                 if kind in ('Z', 'F') and not (self.map_ok and self.screen == self.MAP_SCREEN):
+                    continue
+                if kind == 'K' and not (self.tasks_ok and self.screen == self.TASKS_SCREEN):
                     continue
                 text = self.panels.lines.get(kind)
                 sent = self.mode_sent.get(kind)

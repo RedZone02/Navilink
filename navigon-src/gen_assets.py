@@ -323,6 +323,17 @@ def i_rec(size):
     return g.done()
 
 
+def i_tasks(size):
+    """2.6: Tasks: a window with a list of three rows"""
+    g = Pen(size)
+    g.rect(2.5, 3.5, 21.5, 20.5, 2.6)
+    g.rect(4.6, 7.6, 19.4, 18.4, 1.0, fill=0)
+    for y in (9.4, 12.6, 15.8):
+        g.rect(6.4, y, 8.4, y + 1.7, 0.4)
+        g.rect(10.0, y, 17.6, y + 1.7, 0.4)
+    return g.done()
+
+
 def i_gear(size):
     """2.2: settings: a wheel with eight teeth"""
     import math
@@ -519,12 +530,14 @@ def modes_assets(out, preview):
     # the menu button and the menu tiles
     single(out, preview, 'grid', i_grid(18))
     table(out, preview, 'np_menu_icon', [('mi%d' % i, f(40)) for i, f in enumerate(
-        (i_note, i_headset, i_sliders, i_stopwatch, i_clock, i_keypad, i_power, i_chip, i_gamepad, i_chat, i_rec))],
-        'menu: music, Discord, mixer, focus, clock, buttons, power, PC (2.0), game, messages (2.3), OBS (2.4)')
+        (i_note, i_headset, i_sliders, i_stopwatch, i_clock, i_keypad, i_power, i_chip, i_gamepad, i_chat, i_rec,
+         i_tasks))],
+        'menu: music, Discord, mixer, focus, clock, buttons, power, PC (2.0), game, messages (2.3), OBS (2.4), '
+        'tasks (2.6)')
     bold17 = ImageFont.truetype(BOLD, 17)
     table(out, preview, 'np_menu_word',
           words(bold17, 20, ('Music', 'Discord', 'Mixer', 'Focus', 'Clock', 'Buttons', 'Power', 'PC', 'Game',
-                             'Messages', 'OBS'), 'mw'))
+                             'Messages', 'OBS', 'Tasks'), 'mw'))
     reg13 = ImageFont.truetype(REG, 13)
     table(out, preview, 'np_note', words(reg13, 16, (
         'PC not connected', 'Waiting for Discord', 'Waiting for the PC', 'No weather yet', 'Running', 'Paused',

@@ -245,3 +245,16 @@ New to the PC:
   C tk 5 <i>            you are on that map, until the next raid (0: as the game says)
   M 24                  the map is shown (the PC sends its pictures only then)
 The hello line has p10= and m=, and tk=1.
+
+2.6: Tasks (V_TASKS 12, a mode: the menu has twelve, the menu's settings
+6 x 2). New from the PC, only while M 12 is shown:
+  K <n>|<message>|<pid>:<flags>:<MB>:<cpu>:<name>|...
+                  the apps with a window, the one in front first, at most
+                  12; flags - or any of f (in front), h (not responding),
+                  x (NaviLink may not end it: it runs as administrator, or
+                  is protected); message: what the last button did
+New to the PC:
+  C ts 1 <pid>          end it: asked to close, ended by force after 3 s
+                        (the button is held 0.8 s; a tap says "Hold")
+  C ts 2 <pid>          minimise it
+The hello line has ts=1.

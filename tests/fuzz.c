@@ -61,7 +61,7 @@ static void one_line(void)
 {
     char b[700];
     int n = 0, i, words;
-    static const char kinds[] = "DXWTIRQSIRQRRRDDXWBPBBGGGNNEEEOLVVYYUUJJZZFF";   /* 2.4: V, Y, U; 2.5: J, Z, F */
+    static const char kinds[] = "DXWTIRQSIRQRRRDDXWBPBBGGGNNEEEOLVVYYUUJJZZFFKK";   /* 2.4: V, Y, U; 2.5: J, Z, F; 2.6: K */
     char k = kinds[rnd() % (sizeof(kinds) - 1)];
     b[n++] = k;
     b[n++] = ' ';
@@ -105,6 +105,22 @@ static void one_line(void)
         for (i = 0; i < len && n < 690; i++)
             b[n++] = (rnd() % 7 == 0) ? '|' : (rnd() % 3 ? (char)('"' + rnd() % 92) : (char)(rnd() % 255 + 1));
         words = 0;
+    } else if (k == 'K' && rnd() % 3) {
+        /* 2.6: the apps on the PC as the PC writes them (now and then a count, a number or a name wrong) */
+        int m = (int)(rnd() % 15), j;
+        n += sprintf(b + n, "%d|", rnd() % 6 ? m : (int)(rnd() % 1000));
+        for (j = (int)(rnd() % 70); j > 0 && n < 120; j--)
+            b[n++] = (char)(rnd() % 3 ? ' ' + rnd() % 94 : rnd() % 255 + 1);
+        for (i = 0; i < m && n < 640; i++) {
+            int w = (int)(rnd() % 40);
+            n += sprintf(b + n, "|%d:%s:%d:%d:", rnd() % 9 ? (int)(rnd() % 100000) : (int)rnd(),
+                         rnd() % 2 ? "-" : rnd() % 2 ? "fh" : "xhfz", (int)(rnd() % 70000), (int)(rnd() % 120));
+            for (j = 0; j < w && n < 690; j++)
+                b[n++] = (char)(rnd() % 4 ? 'a' + rnd() % 26 : rnd() % 255 + 1);
+        }
+        b[n] = 0;
+        on_line(b, n);
+        return;
     } else if (k == 'N') {
         /* 2.0: names; any bytes, with and without the bars */
         int len = (int)(rnd() % 200);

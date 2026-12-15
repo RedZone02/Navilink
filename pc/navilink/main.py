@@ -69,6 +69,7 @@ from .messages import *  # noqa: F401,F403
 from .obs import *  # noqa: F401,F403
 from .lyrics import *  # noqa: F401,F403
 from .tarkov import *  # noqa: F401,F403
+from .taskman import *  # noqa: F401,F403
 from .buttons import *  # noqa: F401,F403
 from .panels import *  # noqa: F401,F403
 from .usb import *  # noqa: F401,F403
@@ -268,6 +269,7 @@ def main(argv=None, make_output=None):
         panels.add_lyrics(Lyrics(out, music, demo_fetch if args.demo else lrclib_fetch,
                                  on_off(load_settings(out, args.settings).get('lyrics'), True)))
         panels.add_tarkov(DemoTarkov(out, args.settings) if args.demo else Tarkov(out, args.settings))
+        panels.add_tasks(Tasks(out, DemoApps() if args.demo else None))
         panels.start_all()
         keys = KeySender(out, args.dry_run)
         watch = make_watch(out, args.usb_file)

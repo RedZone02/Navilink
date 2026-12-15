@@ -42,6 +42,8 @@ class Panels(threading.Thread):
         self.graph = None           # 2.4: (which, span) the Navigon's graph asks for
         self.lyrics = None          # 2.4: the words of the song (add_lyrics)
         self.tarkov = None          # 2.5: the Tarkov map (add_tarkov)
+        self.tasks = None           # 2.6: the apps on the PC (add_tasks)
+        self.shown = None           # the Navigon's screen
         self.changed = threading.Event()
         for src in (discord, mixer, weather, fetcher, buttons):
             if src is not None:
@@ -83,6 +85,9 @@ class Panels(threading.Thread):
         """the Navigon says which screen it shows"""
         if self.mixer is not None:
             self.mixer.show(number == 3)
+        self.shown = number
+        if self.tasks is not None and number == 12:
+            self.changed.set()          # 2.6: the apps at once
 
     def run(self):
         while not self.stop_flag:
@@ -99,6 +104,10 @@ class Panels(threading.Thread):
     def add_lyrics(self, lyrics):
         lyrics.changed = self.changed
         self.lyrics = lyrics
+
+    def add_tasks(self, tasks):
+        tasks.changed = self.changed
+        self.tasks = tasks
 
     def add_tarkov(self, tarkov):
         tarkov.changed = self.changed
@@ -138,6 +147,12 @@ class Panels(threading.Thread):
                 self.tiles.update(self.lyrics.tiles(self.painter))
             except Exception as e:
                 self.out.note('lyrics: the picture could not be drawn (%r)' % (e,))
+        if self.tasks is not None:
+            # 2.6: the apps are looked at only while the Navigon shows them
+            if self.shown == 12:
+                self.lines.update(self.tasks.lines())
+            else:
+                self.lines.pop('K', None)
         if self.tarkov is not None:
             self.lines.update(self.tarkov.lines())
             try:

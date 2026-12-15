@@ -18,7 +18,7 @@ try:
 except ImportError:                                      # pragma: no cover
     sys.exit('This program needs Python 3.')
 
-VERSION = '2.5'
+VERSION = '2.6'
 
 IS_WINDOWS = sys.platform.startswith('win')
 if getattr(sys, 'frozen', False):
@@ -39,7 +39,7 @@ TARKOV_REQUESTS = queue.Queue()    # 2.5: from the app: ('refresh',) get the que
 
 # the screens of the Navigon's menu, by number (as the Navigon numbers them)
 MODE_NAMES = {1: 'Music', 2: 'Discord', 3: 'Mixer', 4: 'Focus timer', 5: 'Clock', 6: 'Buttons', 7: 'Power',
-              8: 'PC', 9: 'Game', 10: 'Messages', 11: 'OBS'}
+              8: 'PC', 9: 'Game', 10: 'Messages', 11: 'OBS', 12: 'Tasks'}
 MODES_FIRST = (1, 2, 3, 4, 5, 6, 7, 8)
 
 
@@ -61,7 +61,7 @@ def menu_parse(words):
         nums = [int(w) for w in words]
     except ValueError:
         return None
-    if len(nums) not in (9, 11, 12):       # 8 screens (2.2), 10 (2.3), 11 (2.4), and the hidden ones
+    if len(nums) not in (9, 11, 12, 13):   # 8 screens (2.2), 10 (2.3), 11 (2.4), 12 (2.6), and the hidden ones
         return None
     order, hidden = nums[:-1], nums[-1]
     if sorted(order) != list(range(1, len(order) + 1)) or hidden < 0:
