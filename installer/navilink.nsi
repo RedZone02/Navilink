@@ -15,7 +15,7 @@
 ; of an older NaviLink (the pc folder) are brought along.
 
 !ifndef VERSION
-  !define VERSION "2.6"
+  !define VERSION "2.7"
 !endif
 !ifndef TOP
   !define TOP ".."

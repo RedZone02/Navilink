@@ -25,7 +25,8 @@ Turns the Navigon 40 Premium into a small touch display for the PC:
   - Lyrics: tap the cover on the music screen for the words of the song
   - Tarkov map: your place in a raid of Escape from Tarkov, with a route
     through your quests to the extract (Game screen > MAP)
-  - Tasks: the apps open on the PC; end the one that is stuck
+  - Tasks: the Navigon's Task Manager: apps and background processes,
+    CPU and memory; end the one that is stuck
 
 The two talk over the normal USB cable, as before. While NaviLink is on
 the Navigon's screen, the Navigon is a serial port for the PC instead of
@@ -494,21 +495,38 @@ password, which goes into NaviLink's Settings > OBS.
 Tasks
 -----
 
-The Tasks screen (menu, page 2) lists the apps open on the PC that have
-a window, as Task Manager's "Apps" does: the one in front first (a blue
-dot), then by name, with the memory each uses. Those Windows says are not
-responding have a red "Stuck". Tap one to see its memory and CPU, then:
+The Tasks screen (menu, page 2) is the Navigon's Task Manager. At the top:
+how busy the PC's processor is and how much of its memory is used (red
+when nearly all of it is). Below, two lists, as Task Manager's
+"Processes" has them:
 
-  - Minimise: puts it away, to get to the desktop behind it.
+  - Apps: those with a window. An app counts all of its processes, as
+    Task Manager does (Vivaldi, Discord or Steam run as many): the one
+    with the window and every process it started, unless that has a
+    window of its own (a game Steam started is an app of its own). The
+    one in front has a blue dot; those Windows says are not responding
+    have a red "Stuck" and come first.
+  - Background: everything else, each program once (all its copies
+    counted together). Sorted by CPU, something using the PC when it
+    should not (a crypto miner, say) is at the top.
+
+Memory and CPU sort the list. Memory is what Task Manager's "Memory"
+column shows (the private working set); CPU is the share of the whole
+PC over the last two seconds. Tap one to see it, then:
+
+  - Minimise (apps): puts it away, to get to the desktop behind it.
   - End task (hold it a moment; a tap alone only says "Hold"): NaviLink
-    asks the app to close, as its X would. If it is still there after 3
-    seconds, NaviLink ends it, as Task Manager's End task does. Work not
-    saved in it is lost.
+    asks an app to close, as its X would. If it is still there after 3
+    seconds, NaviLink ends it with all its processes, as Task Manager's
+    End task does. Work not saved in it is lost. A program in the
+    background is ended at once.
 
-NaviLink does not run as administrator, and need not. Apps that do, and
-some games whose anti-cheat protects them, cannot be ended by it: they
-are grey, marked "Needs administrator", and End task does nothing. The
-list leaves out Windows itself (Explorer, the Start menu) and NaviLink.
+NaviLink does not run as administrator, and need not. What runs as
+administrator, and some games whose anti-cheat protects them, cannot be
+ended by it: they are grey and marked "Needs administrator". Windows' own
+processes (Service Host, Explorer, Antimalware Service and the like) are
+grey and marked "Part of Windows": NaviLink never ends them, because
+ending them stops Windows or logs you out.
 
 
 Tarkov map

@@ -337,7 +337,9 @@ class Link(object):
         self.obs_ok = modes and info.get('ob') == 1
         self.lyrics_ok = modes and 'p9' in info
         self.map_ok = modes and info.get('tk') == 1 and 'p10' in info
-        self.tasks_ok = modes and info.get('ts') == 1
+        self.tasks_ok = modes and info.get('ts') in (1, 2)
+        if self.tasks_ok and getattr(self.panels, 'tasks', None) is not None:
+            self.panels.tasks.form = info['ts']     # 2.7's Navigon (ts=2) takes the line with both lists
         self.msgpic_ok = modes and 'p7' in info
         self.msgface_ok = modes and 'a8' in info
         if modes:

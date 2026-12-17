@@ -1,50 +1,94 @@
-# 2.6: Tasks (made by make_v26_checks.py)
+# 2.6, 2.7: Tasks (made by make_v26_checks.py)
 #connected 1
 #tick 100
 #view 12
 #tick 100
 #screen 12
 #shot chk/tasks_none.ppm
-K 7||4120:fh:6120:2:Grand Theft Auto V|3310:-:512:1:Discord|7712:x:11240:18:Escape from Tarkov|8008:-:24:0:Notepad|6400:-:296:1:Spotify|5550:-:402:0:Steam|2004:-:1834:4:Vivaldi
+K 7||354 21800 32691 0 0 7|4120:fh:6120:21:1:Grand Theft Auto V|7712:x:11240:182:1:Escape from Tarkov|2004:-:1634:43:14:Vivaldi|3310:-:512:8:6:Discord|5550:-:402:2:5:Steam|6400:-:296:6:4:Spotify|8008:-:24:0:1:Notepad
 #tick 100
 #shot chk/tasks_list.ppm
 # the stuck one chosen; a tap on End task is not enough, a hold is
-#down 150 76
-#up 150 76
+#down 150 109
+#up 150 109
 #tick 100
 #shot chk/tasks_chosen.ppm
-#down 380 230
-#up 380 230
+#down 380 236
+#up 380 236
 #tick 100
 #tx
 #shot chk/tasks_hold.ppm
-#down 380 230
+#down 380 236
 #tick 900
-#up 380 230
+#up 380 236
 #expect C ts 1 4120
 #tx
-K 6|Grand Theft Auto V ended|3310:-:512:1:Discord|7712:x:11240:18:Escape from Tarkov|8008:-:24:0:Notepad|6400:-:296:1:Spotify|5550:-:402:0:Steam|2004:-:1834:4:Vivaldi
+K 6|Grand Theft Auto V ended|354 21800 32691 0 0 6|7712:x:11240:182:1:Escape from Tarkov|2004:-:1634:43:14:Vivaldi|3310:-:512:8:6:Discord|5550:-:402:2:5:Steam|6400:-:296:6:4:Spotify|8008:-:24:0:1:Notepad
 #tick 100
 #shot chk/tasks_ended.ppm
 # Tarkov, which NaviLink may not end: minimised instead
-#down 150 110
-#up 150 110
+#down 150 109
+#up 150 109
 #tick 100
 #shot chk/tasks_admin.ppm
-#down 380 230
+#down 380 236
 #tick 900
-#up 380 230
+#up 380 236
 #tx
 # (nothing sent: NaviLink may not end it)
-#down 380 188
-#up 380 188
+#down 380 203
+#up 380 203
 #expect C ts 2 7712
 #tx
-# more apps than a page
-K 12||4120:fh:6120:2:Grand Theft Auto V|3310:-:512:1:Discord|3311:-:512:1:Discord 2|7712:x:11240:18:Escape from Tarkov|7713:x:11240:18:Escape from Tarkov 2|4121:-:6120:2:Grand Theft Auto V 2|8008:-:24:0:Notepad|8009:-:24:0:Notepad 2|6400:-:296:1:Spotify|6401:-:296:1:Spotify 2|5550:-:402:0:Steam|5551:-:402:0:Steam 2
+# Background: asked of the PC; then by CPU: the miner on top, ended; Windows' own not
+#down 120 73
+#up 120 73
+#expect C ts 3 1
+#tx
 #tick 100
-#down 399 40
-#up 399 40
+#shot chk/tasks_asking.ppm
+K 5||354 21800 32691 1 0 5|9300:-:2480:874:1:XMRig miner|9120:xw:640:12:71:svchost|9400:xw:310:9:1:Antimalware Service Execut|9600:-:120:1:2:Steam Client WebHelper|9500:-:88:3:3:NVIDIA Container
+#tick 100
+#shot chk/tasks_background.ppm
+#down 274 73
+#up 274 73
+#expect C ts 3 3
+#tx
+K 5||354 21800 32691 1 1 5|9300:-:2480:874:1:XMRig miner|9120:xw:640:12:71:svchost|9400:xw:310:9:1:Antimalware Service Execut|9500:-:88:3:3:NVIDIA Container|9600:-:120:1:2:Steam Client WebHelper
+#tick 100
+#down 150 109
+#up 150 109
+#tick 100
+#shot chk/tasks_miner.ppm
+#down 380 236
+#tick 900
+#up 380 236
+#expect C ts 1 9300
+#tx
+#down 150 142
+#up 150 142
+#tick 100
+#shot chk/tasks_windows.ppm
+#down 380 236
+#tick 900
+#up 380 236
+#tx
+# (nothing sent: part of Windows)
+# the PC started again (it sends the apps): told again what the chips say
+#tick 2100
+K 6||354 21800 32691 0 0 6|7712:x:11240:182:1:Escape from Tarkov|2004:-:1634:43:14:Vivaldi|3310:-:512:8:6:Discord|5550:-:402:2:5:Steam|6400:-:296:6:4:Spotify|8008:-:24:0:1:Notepad
+#expect C ts 3 3
+#tx
+#down 50 73
+#up 50 73
+#down 214 73
+#up 214 73
+#tx
+# more apps than a page
+K 14||354 21800 32691 0 0 14|4120:fh:6120:21:1:Grand Theft Auto V|7712:x:11240:182:1:Escape from Tarkov|7713:x:11240:182:1:Escape from Tarkov 2|4121:-:6120:21:1:Grand Theft Auto V 2|2004:-:1634:43:14:Vivaldi|2005:-:1634:43:14:Vivaldi 2|3310:-:512:8:6:Discord|3311:-:512:8:6:Discord 2|5550:-:402:2:5:Steam|5551:-:402:2:5:Steam 2|6400:-:296:6:4:Spotify|6401:-:296:6:4:Spotify 2|8008:-:24:0:1:Notepad|8009:-:24:0:1:Notepad 2
+#tick 100
+#down 444 73
+#up 444 73
 #tick 100
 #shot chk/tasks_page2.ppm
 # the menu: Tasks on its second page; the menu's settings: twelve tiles

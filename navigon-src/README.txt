@@ -247,14 +247,26 @@ New to the PC:
 The hello line has p10= and m=, and tk=1.
 
 2.6: Tasks (V_TASKS 12, a mode: the menu has twelve, the menu's settings
-6 x 2). New from the PC, only while M 12 is shown:
+6 x 2). 2.7: the receive line is 1024 bytes (was 620). New from the PC,
+only while M 12 is shown:
+  K <n>|<message>|<cpu> <used> <total> <list> <sort> <count>|
+        <pid>:<flags>:<MB>:<cpu>:<processes>:<name>|...
+                  2.7 (hello ts=2): the first n (at most 15) of a list:
+                  list 0 apps (with a window, each with all its
+                  processes), 1 background (each program once); sort 0
+                  memory, 1 CPU; count: the list's length. cpu in tenths
+                  of a percent (the PC's, then each one's); used/total:
+                  the PC's memory in MB. flags - or any of f (in front),
+                  h (not responding), x (NaviLink may not end it), w
+                  (part of Windows: never ended). message: what the last
+                  button did
   K <n>|<message>|<pid>:<flags>:<MB>:<cpu>:<name>|...
-                  the apps with a window, the one in front first, at most
-                  12; flags - or any of f (in front), h (not responding),
-                  x (NaviLink may not end it: it runs as administrator, or
-                  is protected); message: what the last button did
+                  2.6 (hello ts=1): the apps, cpu in percent
 New to the PC:
-  C ts 1 <pid>          end it: asked to close, ended by force after 3 s
-                        (the button is held 0.8 s; a tap says "Hold")
+  C ts 1 <pid>          end it: an app is asked to close, then ended with
+                        all its processes after 3 s (the button is held
+                        0.8 s; a tap says "Hold")
   C ts 2 <pid>          minimise it
-The hello line has ts=1.
+  C ts 3 <view>         2.7: which list: list + 2 * sort (sent when a chip
+                        is tapped, and when the PC sends another list)
+The hello line has ts=2 (2.6: ts=1).

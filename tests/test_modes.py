@@ -2324,23 +2324,76 @@ class TasksTest(unittest.TestCase):
     def test_line(self):
         out, tasks = self.make()
         line = tasks.lines(1000.0)['K']
+        # the stuck one first, then the most memory; the PC: CPU 35.4 %, 21800 of 32691 MB
+        self.assertTrue(line.startswith('K 7||354 21800 32691 0 0 7|4120:fh:6120:21:1:Grand Theft Auto V|'
+                                        '7712:x:11240:182:1:Escape from Tarkov|2004:-:1634:43:14:Vivaldi|'), line)
+        tasks.command(3, 3)                         # background, by CPU
+        line = tasks.lines(1000.5)['K']
+        self.assertTrue(line.startswith('K 5||354 21800 32691 1 1 5|9300:-:2480:874:1:XMRig miner|'
+                                        '9120:xw:640:12:71:svchost|'), line)
+        tasks.command(3, 9)                         # nonsense: kept
+        self.assertEqual(tasks.view, (1, 1))
+        # many, long and odd names: at most fifteen, ascii, and a line the Navigon takes
+        apps = [dict(pid=100000 + i, name='\u00c9l\u00e8ve | app: ' + 'x' * 60, mb=123456, cpu=1000, count=999)
+                for i in range(40)]
+        line = n.tasks_line2({'apps': apps, 'cpu': 1000, 'used': 65536, 'total': 65536}, (0, 0), 'm\u00e9|ssage')
+        self.assertTrue(line.startswith('K 15|m'), line[:30])
+        self.assertLess(len(line), 1000)
+        self.assertEqual(line.split('|')[2], '1000 65536 65536 0 0 40')
+        line.encode('ascii')
+        for part in line.split('|')[3:]:
+            pid, flags, mb, cpu, count, name = part.split(':', 5)
+            self.assertNotIn(':', name)
+            self.assertLessEqual(len(name), 26)
+        self.assertEqual(n.tasks_line2({}, (1, 0), ''), 'K 0||0 0 0 1 0 0|')
+
+    def test_old_navigon(self):
+        out, tasks = self.make()
+        tasks.form = 1                              # 2.6's Navigon: the apps, its own line
+        line = tasks.lines(1000.0)['K']
         self.assertTrue(line.startswith('K 7||4120:fh:6120:2:Grand Theft Auto V|3310:-:512:1:Discord|'), line)
         self.assertIn('|7712:x:11240:18:Escape from Tarkov|', line)
-        names = [p.split(':', 4)[4] for p in line.split('|')[2:]]
-        self.assertEqual(names[1:], sorted(names[1:], key=str.lower))     # the one in front, then by name
-        # many apps, long and odd names: at most twelve, ascii, and a line the Navigon takes
-        apps = [dict(pid=100000 + i, name='\u00c9l\u00e8ve | app: ' + 'x' * 60, front=False, hung=False, can_end=True,
-                     mb=123456, cpu=7) for i in range(30)]
-        line = n.tasks_line(apps, 'm\u00e9|ssage')
-        self.assertTrue(line.startswith('K 12|m'))
-        self.assertLess(len(line), 600)
-        self.assertEqual(len(line.split('|')), 2 + 12)
-        line.encode('ascii')
-        for part in line.split('|')[2:]:
-            pid, flags, mb, cpu, name = part.split(':', 4)
-            self.assertNotIn(':', name)
-            self.assertLessEqual(len(name), 24)
         self.assertEqual(n.tasks_line([], ''), 'K 0||')
+
+    def test_group(self):
+        def P(name, parent, created, mb, session=1):
+            return {'name': name, 'parent': parent, 'created': created, 'mb': mb, 'cpu': 10, 'session': session}
+        procs = {4: P('System', 0, 0, 0, 0), 700: P('services.exe', 4, 1, 5, 0),
+                 800: P('svchost.exe', 700, 2, 30, 0), 801: P('svchost.exe', 700, 3, 40, 0),
+                 1000: P('explorer.exe', 999, 5, 90),
+                 2000: P('vivaldi.exe', 1000, 10, 300), 2001: P('vivaldi.exe', 2000, 11, 400),
+                 2002: P('vivaldi.exe', 2000, 12, 500), 2003: P('vivaldi.exe', 2001, 13, 400),
+                 3000: P('steam.exe', 1000, 20, 200), 3001: P('steamwebhelper.exe', 3000, 21, 100),
+                 3100: P('GTA5.exe', 3000, 30, 6000), 3101: P('crashhandler.exe', 3100, 31, 5),
+                 5000: P('xmrig.exe', 1000, 40, 2000), 5001: P('xmrig.exe', 1, 41, 10),
+                 6000: P('NaviLink.exe', 1000, 50, 80),
+                 7000: P('child.exe', 8000, 5, 1), 8000: P('vivaldi.exe', 2000, 60, 1)}   # 8000: a pid used again
+        apps, bgs = n.group(procs, {2002: [1], 3000: [1], 3100: [1], 1000: [1], 6000: [1]}, me=6000)
+        apps = {g['pid']: g for g in apps}
+        bgs = {g['exe']: g for g in bgs}
+        self.assertEqual(sorted(apps), [2000, 3000, 3100])
+        self.assertEqual((apps[2000]['mb'], apps[2000]['count'], apps[2000]['windows']), (1601, 5, [2002]))
+        self.assertEqual(apps[2000]['pids'][0], 2000)                   # the first ended first
+        self.assertEqual((apps[3000]['mb'], apps[3000]['count']), (300, 2))    # not the game Steam started
+        self.assertEqual((apps[3100]['mb'], apps[3100]['cpu']), (6005, 20))
+        self.assertEqual((bgs['svchost.exe']['pid'], bgs['svchost.exe']['count'], bgs['svchost.exe']['mb']),
+                         (800, 2, 70))
+        self.assertEqual((bgs['xmrig.exe']['count'], bgs['xmrig.exe']['mb']), (2, 2010))
+        self.assertTrue(n.is_windows_own(bgs['svchost.exe']) and n.is_windows_own(bgs['explorer.exe']))
+        self.assertFalse(n.is_windows_own(bgs['xmrig.exe']))
+        self.assertNotIn('NaviLink.exe', bgs)
+        self.assertIn('child.exe', bgs)                                 # its "parent" is newer than it
+        self.assertNotIn(4, [g['pid'] for g in bgs.values()])
+
+    def test_cpu(self):
+        meter = n.CpuMeter(4)
+        procs = {10: {'created': 1, 'time': 0}, 11: {'created': 1, 'time': 0}}
+        meter.take(procs, 100.0)
+        self.assertEqual(procs[10]['cpu'], 0)
+        procs = {10: {'created': 1, 'time': 2 * 10 ** 7}, 11: {'created': 9, 'time': 5 * 10 ** 7}}
+        meter.take(procs, 102.0)
+        self.assertEqual(procs[10]['cpu'], 250)     # 2 s of 4 x 2 s: 25.0 %
+        self.assertEqual(procs[11]['cpu'], 0)       # a new process with the same pid: nothing to compare
 
     def test_end_closes_by_itself(self):
         out, tasks = self.make()
@@ -2348,7 +2401,7 @@ class TasksTest(unittest.TestCase):
         tasks.command(1, 3310)
         self.assertTrue(wait_until(lambda: tasks.message == 'Discord closed'))
         self.assertEqual(tasks.backend.done, [('close', 3310)])
-        self.assertNotIn('3310:', tasks.lines(1001.0)['K'])
+        self.assertNotIn('|3310:', tasks.lines(1001.0)['K'])
 
     def test_end_by_force(self):
         out, tasks = self.make()
@@ -2365,20 +2418,32 @@ class TasksTest(unittest.TestCase):
         tasks.lines(1000.0)
         tasks.command(1, 7712)
         self.assertTrue(wait_until(lambda: 'refused' in tasks.message))
-        self.assertIn('7712:x:', tasks.lines(1001.0)['K'])
         self.assertTrue(tasks.lines(1001.0)['K'].startswith('K 7|Escape from Tarkov: Windows refused'))
+
+    def test_background(self):
+        out, tasks = self.make()
+        tasks.command(3, 1)
+        tasks.lines(1000.0)
+        tasks.command(1, 9300)                      # no window: ended at once
+        self.assertTrue(wait_until(lambda: tasks.message == 'XMRig miner ended'))
+        self.assertEqual(tasks.backend.done, [('end', 9300)])
+        tasks.lines(1001.0)
+        tasks.command(1, 9120)                      # Windows' own: never
+        self.assertEqual(tasks.message, 'svchost is part of Windows: not ended')
+        tasks.command(2, 9500)
+        self.assertEqual(tasks.message, 'NVIDIA Container has no window to minimise')
+        self.assertEqual(tasks.backend.done, [('end', 9300), ('min', 9500)])
 
     def test_minimise_and_nonsense(self):
         out, tasks = self.make()
         tasks.lines(1000.0)
         tasks.command(2, 5550)
         self.assertEqual(tasks.message, 'Steam minimised')
-        tasks.command(2, 99999)
-        self.assertEqual(tasks.message, 'pid 99999 has no window to minimise')
+        tasks.command(2, 99999)                     # not in the list: nothing
         tasks.command(1, 4)                         # the system: never
         tasks.command(1, 0)
-        tasks.command(3, 5550)
-        self.assertEqual(tasks.backend.done, [('min', 5550), ('min', 99999)])
+        tasks.command(4, 5550)
+        self.assertEqual(tasks.backend.done, [('min', 5550)])
 
     def test_link(self):
         out, tasks = self.make()
@@ -2388,10 +2453,10 @@ class TasksTest(unittest.TestCase):
         self.assertNotIn('K', panels.lines)                      # only while the screen is shown
         media = n.Media(out, n.NoMusic(), plain_text=True, plain_pictures=True)
         media.update()
-        hello = ('H NaviLink 2.6 np=1 cv=132 tw=240 th=70 ti=0 ci=0 md=12 ' +
+        hello = ('H NaviLink 2.7 np=1 cv=132 tw=240 th=70 ti=0 ci=0 md=12 ' +
                  ' '.join('p%d=0' % i for i in range(1, 11)) + ' ' + ' '.join('a%d=0' % i for i in range(12)) +
                  ' m=0 hb=1 mn=1 gm=1 ob=1 gr=1 tk=1')
-        for extra, want in (('', False), (' ts=1', True)):
+        for extra, want in (('', None), (' ts=1', '\nK 7||4120:fh:6120:2:'), (' ts=2', '\nK 7||354 21800 ')):
             port = Port()
             link = n.Link(out, port, 'COMX', Collector(), Keys(), media=media, panels=panels)
             link.handle(hello + extra, 100.0)
@@ -2401,8 +2466,11 @@ class TasksTest(unittest.TestCase):
                 link.step(FakeSerial, 100.0 + i * 0.1)
                 if link.sender.busy:
                     link.handle('A %d %d 2' % (link.sender.job['id'], link.sender.job['count']), 100.0 + i * 0.1)
-            sent = port.data.decode()
-            self.assertEqual('\nK 7||4120:fh:' in '\n' + sent, want, sent[-300:])
+            sent = '\n' + port.data.decode()
+            if want is None:
+                self.assertNotIn('\nK ', sent)
+            else:
+                self.assertIn(want, sent, sent[-300:])
         link.handle('M 1', 103.0)                                # another screen: no more K lines
         panels.update()
         port.data = b''
@@ -2411,6 +2479,8 @@ class TasksTest(unittest.TestCase):
         self.assertNotIn('\nK ', '\n' + port.data.decode())
         link.handle('C ts 2 5550', 106.0)
         self.assertEqual(tasks.message, 'Steam minimised')
+        link.handle('C ts 3 3', 106.0)
+        self.assertEqual(tasks.view, (1, 1))
         link.handle('C ts 1 x', 106.0)                           # nonsense: nothing
         link.handle('C ts', 106.0)
         self.assertEqual(tasks.backend.done, [('min', 5550)])

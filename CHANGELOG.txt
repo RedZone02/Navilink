@@ -4,6 +4,25 @@ NaviLink - what is new in each version
 Newest first.
 
 
+What is new in 2.7
+------------------
+
+  - Tasks is now the Navigon's Task Manager:
+      - An app counts all of its processes, as Task Manager does: Vivaldi
+        showed 300 MB where Task Manager showed 1.6 GB; now the two agree.
+        Memory is Task Manager's own measure (private working set).
+      - A Background list: every program running without a window, each
+        once, so something using the PC when it should not (a crypto
+        miner, say) can be found and ended.
+      - Sort by Memory or CPU; CPU with tenths of a percent.
+      - The PC's processor and memory use at the top of the screen.
+      - Windows' own processes are shown but never ended ("Part of
+        Windows").
+  - The Navigon takes longer lines from the PC (1024 characters).
+  - Needs the new ManualReader.exe on the Navigon (a 2.6 Navigon still
+    works with NaviLink 2.7, with 2.6's Tasks).
+
+
 What is new in 2.6
 ------------------
 

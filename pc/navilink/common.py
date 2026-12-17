@@ -18,7 +18,7 @@ try:
 except ImportError:                                      # pragma: no cover
     sys.exit('This program needs Python 3.')
 
-VERSION = '2.6'
+VERSION = '2.7'
 
 IS_WINDOWS = sys.platform.startswith('win')
 if getattr(sys, 'frozen', False):
